@@ -1,16 +1,16 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader'])
  page=b.new_page(viewport=dict(width=1100,height=820))
  page.on('pageerror',lambda e: print(e))
- page.set_content(Path('index.html').read_text())
- page.wait_for_timeout(300)
+ page.set_content(Path('index.html').read_text().replace('<script src="vendor/three.min.js"></script>', '<script>'+Path('vendor/three.min.js').read_text()+'</script>').replace('<script src="table.js"></script>', '<script>'+Path('table.js').read_text()+'</script>'))
+ page.wait_for_function("view.width>400 && view.style.display!=='none'")
  page.screenshot(path='docs/game.png')
  page.keyboard.down('ArrowDown')
  page.wait_for_timeout(400)
  page.keyboard.up('ArrowDown')
- page.wait_for_timeout(1200)
+ page.wait_for_function('balls.length && !balls[0].lane',timeout=12000)
  print(page.evaluate('[balls,score]'))
  assert page.evaluate('balls.length && !balls[0].lane')
  page.keyboard.press('Escape')
@@ -50,20 +50,20 @@ with sync_playwright() as p:
  }""")
  shots=page.evaluate("""()=>{
  const found={}
- for(let s of [1,-1])for(let x=112;x<=164;x+=2)for(let y=522;y<=575;y+=3){
+ for(let s of [1,-1])for(let x=102;x<=166;x++)for(let y=513;y<=575;y++){
  reset();keys.L=keys.R=false;step()
  balls=[{x:s===1?x:370-x,y,vx:0,vy:270}]
  keys.L=keys.R=true
- for(let i=0;i<150&&balls.length;i++){
+ for(let i=0;i<300&&balls.length;i++){
  step()
  if(balls[0]?.track){found[balls[0].track]??=[s,x,y,i];break}
  }
- if(found.rail&&found.scoop&&found.bridge&&found.orbit)return found
+ if(Object.keys(found).length===7)return found
  }
  return found
  }""")
  print(shots)
- assert set(shots)=={'rail','bridge','scoop','orbit'}
+ assert set(shots)=={'rail','bridge','scoop','orbit','mill','falls','reverse'}
  page.evaluate("()=>{reset();keys.L=keys.R=false;step();draw()}")
  page.screenshot(path="docs/mobile.png")
  assert page.evaluate("""()=>{
@@ -86,3 +86,22 @@ with sync_playwright() as p:
  for(let i=0;i<210;i++)step()
  return balls[0].x===40&&score===12100&&!qualified
  }""")
+ assert page.evaluate("""()=>{
+ for(let pressed of [false,true]){
+ reset();keys.R=pressed
+ balls=[{x:155,y:317,vx:0,vy:-600,aimed:true}]
+ step();if(balls[0].track!=='mill')return false
+ for(let i=0;i<580;i++)step()
+ if(balls[0].track||score!==(pressed?10000:3000))return false
+ }
+ keys.R=false;reset();balls=[{x:64,y:289,vx:0,vy:-170}]
+ step();if(balls[0].track!=='falls')return false
+ for(let i=0;i<185;i++)step()
+ return balls[0].vy>0&&score===2200
+ }""")
+ for angle_value,level in [('25°','Eco'),('35°','Ultra')]:
+  page.select_option('#angle',label=angle_value)
+  page.select_option('#quality',label=level)
+  assert page.evaluate("()=>{renderTable();return !view.getContext('webgl2').isContextLost()}")
+ page.select_option('#quality',label='Eco')
+ print('Eco FPS (software)',page.evaluate("""async()=>{let start=performance.now();for(let i=0;i<20;i++)await new Promise(requestAnimationFrame);return 20000/(performance.now()-start)}"""))

@@ -7,3 +7,6 @@ Vise la flèche montante à gauche puis la cavité à droite avant la fin du com
 
 ## V3
 Pour lancer le multibille, compléter les fraises puis les étoiles et franchir une rampe ou l’orbite après un renvoi au batteur. Les deux petites flèches près des témoins de mission deviennent des coches dès que ce tir est acquis. Le jackpot ouvre le Festival pendant 15 secondes. Tous les gains suivants sont doublés pendant cette période. La banque JAM se relève après quatre secondes si le passage est libre.
+
+## V4
+Le batteur droit commande également le petit batteur supérieur. Sur la rampe centrale, maintiens la droite à l’arrivée au sommet pour accélérer la traversée. Toucher le losange rapporte 7 000 points en plus des 3 000 de sortie. Le trou près de la cascade ressort sous l’étoile gauche et rapporte 2 200 points.

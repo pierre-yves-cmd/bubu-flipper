@@ -5,3 +5,5 @@ Avant correction, 29 cycles de contacts injectés produisaient 30 billes. Après
 
 ## V3
 Chromium, 1100 × 820 et 375 × 740 simulés. Les onze lancements sans batteur ont duré de 7 à 21 secondes. Le balayage au-dessus des batteurs atteint les deux rampes, le panier et l’orbite. Contacts injectés pour JAM, le spinner et le contrôle de qualification. La banque a été remontée de huit unités pour éviter le contact simultané avec la fraise centrale. Les 100 cycles de contrôle du plafond à deux billes passent. Les pistes sont des courbes guidées en 2D. Les essais ne couvrent pas les longues parties humaines ni le matériel tactile réel.
+## V4
+Chromium avec SwiftShader sans GPU matériel, 7 à 9 images/s sur 20 trames Eco. Trois angles et trois résolutions testés. Les sept entrées sont atteintes en simulation depuis les batteurs. Succès et échec du bonus supérieur et éjection de la cascade vérifiés par injection. Aucune mesure sur téléphone physique.

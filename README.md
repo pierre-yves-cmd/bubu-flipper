@@ -23,3 +23,10 @@ Enchaîne la rampe de gauche et le trou de droite en huit secondes. Le multibill
 [Analyse et prompt V3](prompts/v3.md) · [Capture mobile](docs/mobile.png)
 
 Vise la rampe verte, le pont rose ou la grande orbite dorée avec un batteur. Ce tir peut précéder ou suivre la collecte des trois fraises et des deux étoiles. Le cœur déclenche désormais 15 secondes de score double après le jackpot. La banque JAM et le spinner offrent des tirs bonus.
+
+## V4 • Clairière 3D
+[Jouer en 3D](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Comparer avec la V3](https://pierre-yves-cmd.github.io/bubu-flipper/v3/) · [Prompt](prompts/v4.md)
+
+Choisis 25°, 30° ou 35° et le niveau Eco, HD ou Ultra. Trois rampes, deux orbites et deux trous. Vise la rampe du milieu et maintiens → au sommet pour gagner le bonus du mini-plateau. Le spinner accélère le moulin et réduit la vitesse nécessaire à l'entrée pendant une seconde.
+
+La V4 charge table.js et Three.js 0.160.1 depuis vendor/ (licence MIT fournie). Conserver ces fichiers avec index.html. La simulation plane utilise des chemins guidés pour les étages. WebGL requis. Si l’affichage est lent, essayer Eco ou la V3 en 2D.
