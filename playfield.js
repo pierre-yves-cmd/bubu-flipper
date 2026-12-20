@@ -46,6 +46,75 @@ function marble(b){
  oval(x,y,r+1.5,r+1.5,'#fff',1);oval(x,y,r,r,metal)
  oval(x-r*.32,y-r*.46,r*.28,r*.16,'white')
 }
+// Build the light strips only when the camera changes.
+const ramps=[
+ {id:'rail',w:18,color:'#40ffcd',shade:'#126565'},
+ {id:'mill',w:16,color:'#ffdb54',shade:'#a64c12'},
+ {id:'bridge',w:17,color:'#ff79bb',shade:'#9d235e'}
+]
+function strip(id,q){
+ const [x,y]=pathPoint(id,q)
+ return project(x,y,railHeight(id,q)+4)
+}
+function rampLights(required){
+ for(const [index,r] of ramps.entries()){
+  const {id,w,color,shade}=r
+  if(r.pitch!==pitch){
+   r.pitch=pitch
+   r.path=new Path2D()
+   for(let j=0;j<=60;j++){
+    const [x,y]=strip(id,j/60)
+    if(!j)r.path.moveTo(x,y)
+    else r.path.lineTo(x,y)
+   }
+  }
+  const riding=balls.some(b=>b.track===id||id==='mill'&&['loft','exit'].includes(b.track))
+  c.save()
+  c.globalAlpha=riding?.84:required?.65:.42
+  c.lineWidth=14;c.strokeStyle=shade;c.stroke(r.path)
+  c.lineWidth=3;c.strokeStyle=color;c.stroke(r.path)
+  c.restore()
+  for(let j=1;j<16;j++){
+   const [x,y]=strip(id,j/16)
+   const flash=!reduced.matches&&required&&Math.floor(time*10)%5===j%5
+   const radius=flash||riding?3:1.75
+   oval(x,y,radius,radius,flash||riding?cream:color)
+  }
+  const [x,y]=pathPoint(id,0)
+  local(x,y,5,()=>{
+   // The span between the posts matches the game's entry test.
+   for(const s of [-1,1]){
+    line(s*w,0,s*11,-29,8,ink)
+    line(s*w,0,s*11,-29,5,color)
+    oval(s*w,0,4,4,cream,1)
+   }
+   line(11-w,-15,w-11,-15,23,ink)
+   line(11-w,-15,w-11,-15,19,riding?cream:color)
+   label(riding?'✓':index+1,0,-8,19,ink)
+   for(let j=0;j<3;j++){
+    const d=10+12*j
+    const bright=!reduced.matches&&Math.floor(time*(required?6:3))%3===2-j
+    for(const [width,col] of [[9,ink],[5,bright||riding?cream:color]]){
+     c.beginPath();c.moveTo(-10,d+7);c.lineTo(0,d);c.lineTo(10,d+7)
+     c.lineWidth=width;c.strokeStyle=col;c.stroke()
+    }
+   }
+  })
+ }
+ if(reduced.matches)return
+ for(const b of balls){
+  if(!['rail','mill','bridge','exit'].includes(b.track))continue
+  const q=(time-b.entered)/durations[b.track]
+  for(let j=1;j<=6;j++){
+   const f=q-j*.014
+   if(f<0)break
+   const [x,y]=pathPoint(b.track,f)
+   const [u,v]=project(x+(b.track==='exit'?(b.exitX-210)*Math.max(0,1-4*f):0),y,railHeight(b.track,f)+10)
+   oval(u,v,6-j*.8,6-j*.8,'#fffae4da')
+  }
+ }
+}
+
 function renderTable(){
  c.clearRect(0,0,520,735)
  const pulse=reduced.matches?0:Math.sin(time*5)
@@ -77,24 +146,13 @@ function renderTable(){
   for(let j=0;j<3;j++)line(-15+j*2,9+j*5,15-j*2,9+j*5,4,j%2?'#f7b755':'#ca7438')
  })
  const needRamp=stage===1&&lit.size===2&&!qualified
- for(let track of ['reverse','rail','mill','bridge','orbit']){
-  const [x,y]=pathPoint(track,0)
-  const color={reverse:mint,rail:mint,mill:gold,bridge:'#ff91ba',orbit:gold}[track]
-  local(x,y,6,()=>{
-   let w={reverse:10,rail:18,mill:16,bridge:17,orbit:13}[track]
-   if(track==='orbit')c.translate(-6,0)
-   c.beginPath();c.moveTo(-w,0);c.lineTo(-10,-19);c.lineTo(10,-19);c.lineTo(w,0);c.closePath()
-   c.fillStyle=ink;c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke()
-   for(let j=0;j<3;j++)line(-7-j*2,j*5-15,7+j*2,j*5-15,1.5,color)
-   line(-w,0,w,0,6,ink);line(-w,0,w,0,2,color)
-   for(let s of [-1,1])oval(w*s,0,3,3,cream,1)
-   for(let i=0;i<(needRamp?2:1);i++){
-    let d=10+12*i+(needRamp?pulse*2:0)
-    for(let s of [-1,1]){
-     line(0,d,8*s,d+8,8,ink)
-     line(0,d,8*s,d+8,4,needRamp?cream:color)
-    }
-   }
+ rampLights(needRamp)
+ for(const id of ['reverse','orbit']){
+  const [x,y]=pathPoint(id,0)
+  local(x,y,7,()=>{
+   if(id==='orbit')c.translate(-6,0)
+   oval(0,0,12,14,ink,1)
+   label(id==='orbit'?'↶':'↷',0,7,21,needRamp?gold:cream)
   })
  }
  for(let [x,y,col] of [[62,315,mint],[266,315,gold]])local(x,y,3,()=>{

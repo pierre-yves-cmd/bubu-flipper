@@ -15,3 +15,5 @@ Chromium sous Linux, rendu logiciel, fenêtre 375 × 740, HD, 30°. Sur huit sec
 Chromium logiciel, 375 × 740, HD, 35°, huit secondes. 59,95 images/s et 17,7 ms au 95e centile. La comparaison V4 garde son angle initial de 30°. Aucun essai V6 sur téléphone physique.
 
 Test de premier contact après renvoi avec un seul batteur inférieur actif. 943 positions initiales par côté, vitesse verticale 270. Les deux côtés permettent d’atteindre les trois rampes et les deux trous. Le tir du batteur droit vers la rampe gauche reste étroit avec une seule réussite dans ce balayage. Les deux étoiles et les trois fraises sont atteintes directement depuis au moins un côté. Les deux orbites sont atteintes avec rebonds dans le second test. Ces essais de géométrie ne mesurent pas la difficulté en partie réelle.
+## V6.1
+Contrôle visuel des trois angles sur écran simulé de 375 × 740. En HD à 35°, Chromium logiciel mesure 59,9 images/s sur huit secondes, avec 17,5 ms au 95e centile. Tests de premier contact inchangés.

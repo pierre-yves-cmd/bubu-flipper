@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Berry Picnic • V6</title>
+<title>Berry Picnic • V6.1</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}
 body{margin:0;height:100dvh;display:flex;justify-content:center;align-items:center;gap:5vw;background:radial-gradient(ellipse at 60% 40%,#293050,#100e24 77%);color:#fff3dc;font:bold 16px system-ui}
@@ -27,7 +27,7 @@ aside{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px
 a{color:inherit}select{color:inherit;background:#211e39;border:1px solid #736492;border-radius:7px;padding:4px}
 @media(max-aspect-ratio:1/1){aside{margin:2px auto}article{width:min(99vw,calc((100dvh - 188px)*.70))}}
 </style>
-<main><h1>Berry<br>Picnic</h1><small>★ NIGHT V6 ★</small>
+<main><h1>Berry<br>Picnic</h1><small>★ NIGHT V6.1 ★</small>
 <section>SCORE<strong id="points">00000000</strong><span id="best"></span></section>
 <nav><button id="lang">EN</button><button id="sound" aria-label="Audio">♫</button><button id="help">?</button><button id="pause" aria-label="Pause">II</button></nav>
 <p id="goal"></p><p id="tips"></p><aside><select id="angle" aria-label="Angle"><option>25°</option><option>30°</option><option selected>35°</option></select><select id="quality" aria-label="Qualité / Quality"><option>Eco</option><option selected>HD</option><option>Ultra</option></select><span id="fps">– FPS</span><a href="v4/">V4</a></aside></main>
@@ -56,7 +56,7 @@ function say(s){notice=s;until=time+1.4}
 function popup(end=false,rules=false){
  over=end;for(let k in keys)keys[k]=false;charge=0
  heading.textContent=end?t('Partie terminée','Game over'):rules?'Berry Picnic':'Pause'
- info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Rampe centrale → étoile. Maintiens → au sommet pour accélérer. Tir au batteur sur rampe ou orbite requis pour le multibille. Rampe puis trou droit en 8 s = 10 000 points. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Middle ramp → star. Hold → at the top to speed up. Shoot a ramp or orbit with a flipper for multiball. Ramp then right scoop within 8 s = 10,000 points. Hit all three berries, light both stars, then aim for the heart in multiball.')
+ info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Rampes 1 et 3 → panier. Rampe 2 → étoile puis panier. Maintiens → au sommet pour accélérer. Tir au batteur sur rampe ou orbite requis pour le multibille. Rampe puis trou droit en 8 s = 10 000 points. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Ramps 1 and 3 → basket. Ramp 2 → star then basket. Hold → at the top to speed up. Shoot a ramp or orbit with a flipper for multiball. Ramp then right scoop within 8 s = 10,000 points. Hit all three berries, light both stars, then aim for the heart in multiball.')
  resume.textContent=end?t('Rejouer','Replay'):t('Continuer','Continue')
  modal.showModal()
 }
@@ -209,7 +209,7 @@ function mechanism(b){
      let orbit=['orbit','reverse'].includes(track)
      add(orbit?3500:['bridge','exit'].includes(track)?3000:2000)
      if(!orbit)rampUntil=time+8
-     beep(790);say(orbit?'ORBIT +3500':t('Vise le trou !','Shoot the scoop!'))
+     beep(790);say(orbit?'ORBIT +3500':t('Rampe ','Ramp ')+({rail:1,exit:2,bridge:3}[track])+t(' ✓ · Vise le panier',' ✓ · Aim for basket'))
      if(b.aimed&&!qualified&&stage<2){
       qualified=true
       tryMultiball()
@@ -318,7 +318,7 @@ function draw(){
  draw.last=state
  points.textContent=String(score).padStart(8,'0')
  best.textContent=t('Record ','Best ')+high+'  ·  '+t('Bille ','Ball ')+Math.min(3,life)+'/3'
- goal.textContent=stage===1&&lit.size===2?t('↑ Rampe ou orbite','↑ Ramp or orbit'):['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000',t('Jackpot gagné','Jackpot won')][stage]
+ goal.textContent=stage===1&&lit.size===2?t('↑ 1, 2, 3 ou orbite','↑ 1, 2, 3 or orbit'):['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000',t('Jackpot gagné','Jackpot won')][stage]
  tips.innerHTML=t('← → Batteurs · ↓ Lancer<br>Espace · Secouer<br>Échap · Pause','← → Flippers · ↓ Launch<br>Space · Nudge<br>Esc · Pause')
  D.textContent='↓ '+t('Lancer','Launch')
  for(let el of [L,R,D,N])el.classList.toggle('on',!!keys[el.id])
