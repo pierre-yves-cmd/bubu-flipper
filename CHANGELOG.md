@@ -5,3 +5,4 @@
 ## V5 — Décors WebP précalculés, projection 2,5D, compteur FPS et accès à la V4.
 ## V6 — Tir à 35°, rampes dégagées, cibles déplacées, mascottes latérales et tests de premier contact.
 ## V6.1 — Rampes numérotées, guidage lumineux, orbites différenciées et confirmation de tir.
+## V7 — Trois séries parallèles, clés de la cascade, jackpot progressif et Festival.

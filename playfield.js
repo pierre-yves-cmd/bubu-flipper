@@ -56,9 +56,11 @@ function strip(id,q){
  const [x,y]=pathPoint(id,q)
  return project(x,y,railHeight(id,q)+4)
 }
-function rampLights(required){
+function rampLights(){
  for(const [index,r] of ramps.entries()){
   const {id,w,color,shade}=r
+  const required=stage===2?time>=rampUntil:!!(ready&(1<<index))
+  const won=stage<2&&!!(locks&(1<<index))
   if(r.pitch!==pitch){
    r.pitch=pitch
    r.path=new Path2D()
@@ -70,7 +72,7 @@ function rampLights(required){
   }
   const riding=balls.some(b=>b.track===id||id==='mill'&&['loft','exit'].includes(b.track))
   c.save()
-  c.globalAlpha=riding?.84:required?.65:.42
+  c.globalAlpha=riding?.84:required?.85:.30
   c.lineWidth=14;c.strokeStyle=shade;c.stroke(r.path)
   c.lineWidth=3;c.strokeStyle=color;c.stroke(r.path)
   c.restore()
@@ -90,10 +92,14 @@ function rampLights(required){
    }
    line(11-w,-15,w-11,-15,23,ink)
    line(11-w,-15,w-11,-15,19,riding?cream:color)
-   label(riding?'✓':index+1,0,-8,19,ink)
+   if(required){
+    c.strokeStyle=cream;c.lineWidth=3
+    c.beginPath();c.roundRect(-w-2,-30,2*w+4,30,8);c.stroke()
+   }
+   label(riding||won?'✓':index+1,0,-8,19,ink)
    for(let j=0;j<3;j++){
     const d=10+12*j
-    const bright=!reduced.matches&&Math.floor(time*(required?6:3))%3===2-j
+    const bright=required&&(reduced.matches||Math.floor(time*6)%3===2-j)
     for(const [width,col] of [[9,ink],[5,bright||riding?cream:color]]){
      c.beginPath();c.moveTo(-10,d+7);c.lineTo(0,d);c.lineTo(10,d+7)
      c.lineWidth=width;c.strokeStyle=col;c.stroke()
@@ -145,22 +151,26 @@ function renderTable(){
   c.beginPath();c.arc(0,-11,16,Math.PI,2*Math.PI);c.strokeStyle='#e99c4a';c.lineWidth=4;c.stroke()
   for(let j=0;j<3;j++)line(-15+j*2,9+j*5,15-j*2,9+j*5,4,j%2?'#f7b755':'#ca7438')
  })
- const needRamp=stage===1&&lit.size===2&&!qualified
- rampLights(needRamp)
+ rampLights()
  for(const id of ['reverse','orbit']){
   const [x,y]=pathPoint(id,0)
   local(x,y,7,()=>{
    if(id==='orbit')c.translate(-6,0)
    oval(0,0,12,14,ink,1)
-   label(id==='orbit'?'↶':'↷',0,7,21,needRamp?gold:cream)
+   label(id==='orbit'?'↶':'↷',0,7,21,cream)
   })
  }
  for(let [x,y,col] of [[62,315,mint],[266,315,gold]])local(x,y,3,()=>{
   oval(0,0,18,18,col,2);oval(0,0,15,15,'#070d26');oval(0,4,12,9,'#292141')
-  label('↓',0,7,20,col)
+  const open=x===62?stage===1:stage===2&&time<rampUntil
+  if(open){
+   c.lineWidth=3;c.strokeStyle=cream;c.beginPath();c.arc(0,0,22+pulse,0,7);c.stroke()
+   label(x===62?'×2':'JP',0,6,16,gold)
+   for(let j=0;j<2;j++)label('⌃',0,37+j*10,18,cream)
+  }else label('↓',0,7,20,col)
  })
  pads.forEach(([x,y],i)=>{
-  let done=lit.has(i),active=(i<3?0:i<5?1:2)===stage&&!done
+  let done=lit.has(i),active=(stage<2&&i<5&&!done)||(stage===2&&i===5&&pot<100000)
   local(x,y,i<3?12:9,()=>{
    if(i<3){
     for(let j=-1;j<2;j++)for(let row=0;row<2;row++){
@@ -185,11 +195,28 @@ function renderTable(){
  })
  for(let i=0;i<3;i++){
   local(161+i*24,199,3,()=>{
+   if(stage>=2)return
    bar(-6,0,6,0,7,drops&(1<<i)?'#473751':gold)
    if(!(drops&(1<<i)))label('JAM'[i],0,4,11)
   })
-  local(149+i*36,475,0,()=>{
-   oval(0,0,14,14,i<=stage?gold:cream,2);label(['●','★','♥'][i],0,6,16,i<=stage?red:ink)
+  local(122+i*63,472,0,()=>{
+   const won=locks&(1<<i),litRamp=ready&(1<<i)
+   const color=ramps[i].color
+   if(stage>=2){
+    if(i===1)label(stage===2?'MULTIBALL':festival>time?'FESTIVAL':'JACKPOT ✓',0,7,19,gold)
+    return
+   }
+   line(-15,0,15,0,29,ink)
+   line(-15,0,15,0,25,won?mint:litRamp?gold:'#393050')
+   label(won?'✓':litRamp?'↑':['🍓','JAM','★'][i],-10,6,i===1&&!won&&!litRamp?12:17,won||litRamp?ink:cream)
+   oval(15,0,11,11,color,1);label(i+1,15,6,16,ink)
+   if(!won&&!litRamp){
+    const count=i===2?2:3
+    for(let j=0;j<count;j++){
+     let done=i===1?drops&(1<<j):lit.has(i===0?j:3+j)
+     oval((j-(count-1)/2)*11,19,4,4,done?color:'#756486',1)
+    }
+   }
   })
  }
  local(121,222,2,()=>{
@@ -198,11 +225,8 @@ function renderTable(){
   label('✦',0,4,11,cream)
  })
  if(time<spinEnd)local(155,311,20,()=>bar(-12,0,12,0,3,mint))
- for(let s of [-1,1])local(185+s*57,473,1,()=>{
-  oval(0,0,8,8,qualified?mint:gold,1);label(qualified?'✓':'↑',0,5,13)
- })
- if(time<rampUntil)local(266,315,2,()=>{oval(0,0,15,15,red);label(Math.ceil(rampUntil-time),0,6,17,cream)})
- local(185,515,1,()=>label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',0,0,24,gold))
+ if(stage!==2&&time<rampUntil)local(266,315,2,()=>{oval(0,0,15,15,red);label(Math.ceil(rampUntil-time),0,6,17,cream)})
+ local(185,526,1,()=>label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',0,0,24,gold))
  for(let f of flips)if(f.line){
   let [x,y,X,Y,r]=f.line
   const [u,v,k]=project(x,y,12),[U,V]=project(X,Y,12)
@@ -232,5 +256,5 @@ function renderTable(){
  else balls.forEach(marble)
  const [u,v]=project(186,653)
  line(u-150,v,u+150,v,42,ink)
- label(tilt?'TILT':festival>time?'FESTIVAL ×2 · '+Math.ceil(festival-time):time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥','MULTIBALL ✓'][stage],u,v+6,18,cream)
+ label(tilt?'TILT':time<until?notice:festival>time?'FESTIVAL ×2 · '+Math.ceil(festival-time):!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):hint(),u,v+6,18,cream)
 }

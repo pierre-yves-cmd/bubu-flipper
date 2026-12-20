@@ -1,13 +1,25 @@
-Allumer les trois fraises distinctes puis les deux étoiles. Une deuxième bille entre en jeu. Toucher le cœur pour le jackpot. La progression reste acquise entre les billes. Une perte dans les six premières secondes donne une relance automatique unique, sauf tilt.
+# V7 • Les clés de la clairière
 
-## Version 1.1
-Le multibille est limité à deux billes, y compris pendant une capture ou un passage sur la rampe. Un seul jackpot est possible par multibille. Le retour à une bille réarme les fraises, même si le jackpot a été manqué. Les deux pertes simultanées coûtent une seule vie hors protection.
+## Préparer le multibille
 
-Vise la flèche montante à gauche puis la cavité à droite avant la fin du compte à rebours.
+Chaque série complète allume une rampe. Joue dans l’ordre que tu veux. Les petits points sous le logo indiquent tes cibles validées. La flèche indique une rampe prête et la coche une clé gagnée.
 
-## V3
-Pour lancer le multibille, compléter les fraises puis les étoiles et franchir une rampe ou l’orbite après un renvoi au batteur. Les deux petites flèches près des témoins de mission deviennent des coches dès que ce tir est acquis. Le jackpot ouvre le Festival pendant 15 secondes. Tous les gains suivants sont doublés pendant cette période. La banque JAM se relève après quatre secondes si le passage est libre.
+| Série | Rampe à réussir au batteur |
+|---|---|
+| Les trois fraises différentes | 1 • Menthe |
+| Les lettres J, A et M | 2 • Or, via le mini-plateau |
+| Les deux étoiles | 3 • Rose |
 
-## V4
-Le batteur droit commande également le petit batteur supérieur. Sur la rampe centrale, maintiens la droite à l’arrivée au sommet pour accélérer la traversée. Toucher le losange rapporte 7 000 points en plus des 3 000 de sortie. Le trou près de la cascade ressort sous l’étoile gauche et rapporte 2 200 points.
-Les rampes 1 (menthe) et 3 (rose) ouvrent le combo panier à la sortie. La rampe 2 (or) passe par le mini-plateau avant d’ouvrir le même combo.
+La clé est attribuée à la sortie de la rampe et rapporte 5 000 points. Une descente libre après le lancement ne suffit pas. Sur le mini-plateau, maintiens la droite au sommet pour viser le losange à 7 000 points.
+
+Dès la première clé, le trou de la cascade à gauche affiche ×2. Vise-le pour libérer une seconde bille ou termine une autre série. Chaque clé ajoute 25 000 points à la valeur de départ du jackpot. La progression et les clés survivent à la perte d’une bille avant le multibille.
+
+## Encaisser
+
+Une fois les deux billes en jeu, réussis n’importe quelle rampe. Le panier droit affiche JP pendant 15 secondes. Mets une bille dedans avant la fin. Si le temps est écoulé, une autre rampe relance le compte à rebours. Chaque contact avec le cœur pendant la chasse augmente le jackpot de 5 000 points, jusqu’à 100 000.
+
+Un seul jackpot par multibille. Le Festival double les gains suivants pendant 15 secondes. Le retour à une bille remet les séries et les clés à zéro. Deux pertes simultanées coûtent une seule vie hors protection.
+
+## Autres tirs
+
+Hors chasse au jackpot, une rampe suivie du panier en huit secondes rapporte 10 000 points pour le panier. Le spinner facilite la montée au moulin pendant une seconde. Le lanceur récompense un lâcher dans la zone jaune. Trois secousses trop rapprochées déclenchent le tilt.

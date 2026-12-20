@@ -1,6 +1,6 @@
 # Berry Picnic · Pinball
 
-**V6** · [Jouer à 35°](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Vue mobile](docs/mobile.png) · [Prompt de référence](prompts/v6.md) · [Essais](docs/PLAYTEST_REPORT.md)
+**V7** · [Jouer à 35°](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Vue mobile](docs/mobile.png) · [Prompt de référence](prompts/v7.md) · [Essais](docs/PLAYTEST_REPORT.md)
 ![Berry Picnic](docs/game.png)
 
 [Jouer sur GitHub Pages](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Règles](docs/RULE_SHEET.md)
@@ -11,7 +11,7 @@ Maintiens ↓ et relâche dans la zone jaune. Les flèches ← et → actionnent
 
 Ouvre index.html dans ton navigateur ou lance `python3 -m http.server 8000` puis visite http://localhost:8000. Aucun téléchargement de ressources en jeu. Pour les tests, installe Playwright pour Python et Chromium dans /usr/bin/chromium puis exécute `python3 test.py`.
 
-Garde index.html, playfield.js et assets/ ensemble pour la V5. Lance python3 bake.py pour régénérer les trois décors depuis la V4. Dessins originaux et sons synthétisés avec Web Audio. Aucune licence de redistribution spécifiée.
+Garde index.html, missions.js, playfield.js et assets/ ensemble pour la V7. Lance python3 bake.py pour régénérer les trois décors depuis la V4. Dessins originaux et sons synthétisés avec Web Audio. Aucune licence de redistribution spécifiée.
 
 Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), puis Save.
 

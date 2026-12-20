@@ -27,20 +27,38 @@ with sync_playwright() as p:
  page.wait_for_timeout(100)
  assert page.evaluate('document.body.scrollHeight<=innerHeight')
  print(page.evaluate("""()=>{let result=[];for(let i=0;i<=10;i++){reset();input('D',true);charge=i/10;input('D',false);while(time<25&&balls.length)step();result.push([i,Math.round(time),score,balls[0]?.x])}return result}"""))
- assert page.evaluate("""()=>{reset();balls=[{x:185,y:400,vx:0,vy:0}];qualified=true;for(let i=0;i<5;i++)hit(balls[0],i);if(balls.length!==2||stage!==2)return false;hit(balls[0],5);return stage===3&&score>=25000}""")
  assert page.evaluate("""()=>{reset();balls=[{x:138,y:572,vx:0,vy:100}];input('L',true);input('R',true);for(let i=0;i<14;i++)step();return balls[0].vy<0&&flips.every(f=>f.a<0)}""")
  assert page.evaluate("""()=>{
  reset()
  const ball=(x,y,vy=0)=>({x,y,vx:0,vy})
  balls=[ball(180,390)]
- qualified=true;for(let n=0;n<100;n++)for(let i=0;i<6;i++){
-  hit(balls[0],i)
-  if(balls.length>2)return false
+ const key=()=>{
+   for(let i=0;i<3;i++)hit(balls[0],i)
+   finishRamp({aimed:true},'rail')
  }
- if(stage!==3||balls.length!==2)return false
+ for(let i=0;i<3;i++)hit(balls[0],0)
+ if(ready||locks)return false
+ key()
+ if(locks!==1||stage!==1)return false
+ balls[0]=ball(62,329,-400);step()
+ if(balls.length!==2||stage!==2||rampUntil)return false
+ for(let n=0;n<100;n++){
+  for(let i=0;i<6;i++)hit(balls[0],i)
+  enterFalls()
+  if(balls.length!==2||stage!==2||pot>100000)return false
+ }
+ finishRamp(balls[0],'rail')
+ time=rampUntil+.1;step()
+ if(rampUntil||stage!==2)return false
+ basket();if(stage!==2)return false
+ finishRamp(balls[0],'bridge')
+ let before=score;basket()
+ if(score-before!==100000||stage!==3||festival!==time+15)return false
+ for(let i=0;i<100;i++){enterFalls();basket()}
+ if(balls.length!==2||stage!==3)return false
  balls[1].y=720;step()
  if(stage!==0||balls.length!==1||life!==1)return false
- qualified=true;for(let i=0;i<5;i++)hit(balls[0],i)
+ key();enterFalls()
  if(balls.length!==2)return false
  balls.forEach(b=>b.y=720);step()
  if(life!==2||balls.length)return false
@@ -107,17 +125,23 @@ with sync_playwright() as p:
  step()
  if(balls[0].track!=='bridge')return false
  for(let i=0;i<310;i++)step()
- if(balls.length!==2||stage!==2)return false
+ if(balls.length!==1||stage!==1||locks!==4||ready!==1)return false
+ finishRamp({aimed:true},'rail')
+ if(pot!==50000||locks!==5)return false
+ lightRoute(2);finishRamp({aimed:true},'exit')
+ if(pot!==75000||locks!==7)return false
+ balls[0].y=720;step()
+ if(life!==2||locks!==7)return false
  reset()
  for(let x of [161,185,209]){
   balls=[{x,y:214,vx:0,vy:-500}];step()
  }
- if(drops!==7||score!==8000)return false
+ if(drops!==7||ready!==2||score!==8000)return false
  balls=[{x:121,y:223,vx:0,vy:-450}];step()
  if(score!==8600)return false
  balls=[{x:342,y:269,vx:0,vy:-600}]
  for(let i=0;i<210;i++)step()
- return balls[0].x===40&&score===12100&&!qualified
+ return balls[0].x===40&&score===12100&&!locks
  }""")
  assert page.evaluate("""()=>{
  for(let pressed of [false,true]){
@@ -131,6 +155,23 @@ with sync_playwright() as p:
  step();if(balls[0].track!=='falls')return false
  for(let i=0;i<185;i++)step()
  return balls[0].vy>0&&score===2200
+ }""")
+ # End-to-end scoring using physical entries after injected bumper contacts.
+ assert page.evaluate("""()=>{
+ reset()
+ const b={x:104,y:317,vx:0,vy:-600,aimed:true}
+ balls=[b]
+ for(let i=0;i<3;i++)hit(b,i)
+ for(let i=0;i<255;i++)step()
+ if(locks!==1||stage!==1)return false
+ Object.assign(b,{x:62,y:329,vy:-400});step()
+ if(stage!==2||balls.length!==2)return false
+ Object.assign(b,{track:null,x:218,y:317,vy:-650})
+ for(let i=0;i<311;i++)step()
+ if(stage!==2||rampUntil<=time)return false
+ const before=score,prize=pot
+ Object.assign(b,{x:266,y:329,vy:-450});step()
+ return stage===3&&score-before===prize&&festival>time
  }""")
  for angle_value,level in [('25°','Eco'),('30°','HD'),('35°','Ultra')]:
   page.select_option('#angle',label=angle_value)

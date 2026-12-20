@@ -17,3 +17,6 @@ Chromium logiciel, 375 × 740, HD, 35°, huit secondes. 59,95 images/s et 17,7 m
 Test de premier contact après renvoi avec un seul batteur inférieur actif. 943 positions initiales par côté, vitesse verticale 270. Les deux côtés permettent d’atteindre les trois rampes et les deux trous. Le tir du batteur droit vers la rampe gauche reste étroit avec une seule réussite dans ce balayage. Les deux étoiles et les trois fraises sont atteintes directement depuis au moins un côté. Les deux orbites sont atteintes avec rebonds dans le second test. Ces essais de géométrie ne mesurent pas la difficulté en partie réelle.
 ## V6.1
 Contrôle visuel des trois angles sur écran simulé de 375 × 740. En HD à 35°, Chromium logiciel mesure 59,9 images/s sur huit secondes, avec 17,5 ms au 95e centile. Tests de premier contact inchangés.
+
+## V7
+Chromium logiciel en HD à 35°, 375 × 740, huit secondes. 58,7 images/s et 19,4 ms au 95e centile. Tests de séries, clés supplémentaires, pertes, expiration et paiement unique. Test intégré avec trois contacts de fraises injectés et positions de bille placées devant la rampe 1, la cascade, la rampe 3 puis le panier. Les entrées, trajets, éjections et transitions sont simulés. Le confort des délais reste à évaluer en partie humaine.
