@@ -33,7 +33,7 @@ h1,small,#tips{display:none}section{margin:0;padding:5px 9px;border-radius:12px;
 <script>
 const c=board.getContext('2d'),ink='#542d41',cream='#fff9df',red='#ff526b',mint='#55c9aa',gold='#ffd361',keys={},dt=1/240
 c.scale(2,2);c.lineCap=c.lineJoin='round';c.textAlign='center'
-let en=false,audio,mute=false,balls,score,life,stage,hits,lit,charge,time,heat,tilt,save,combo,lastHit,notice,until,over,high=0,fx=[]
+let en=false,audio,mute=false,balls,score,life,stage,rampUntil,lit,charge,time,heat,tilt,save,combo,lastHit,notice,until,over,high=0,fx=[]
 try{high=+localStorage.picnic||0}catch{}
 const t=(a,b)=>en?b:a
 function beep(f){
@@ -43,14 +43,14 @@ function beep(f){
  o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.25)
 }
 function reset(){
- balls=[];score=stage=hits=charge=time=heat=tilt=save=combo=until=0;life=1;lit=new Set();lastHit=-5;over=false;fx=[]
+ balls=[];score=stage=rampUntil=charge=time=heat=tilt=save=combo=until=0;life=1;lit=new Set();lastHit=-5;over=false;fx=[]
 }
 reset()
 function say(s){notice=s;until=time+1.4}
 function popup(end=false,rules=false){
  over=end;for(let k in keys)keys[k]=false;charge=0
  heading.textContent=end?t('Partie terminée','Game over'):rules?'Berry Picnic':'Pause'
- info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Hit all three berries, light both stars, then aim for the heart in multiball.')
+ info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Rampe gauche puis trou droit en 8 s = 10 000 points. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Left ramp then right scoop within 8 s = 10,000 points. Hit all three berries, light both stars, then aim for the heart in multiball.')
  resume.textContent=end?t('Rejouer','Replay'):t('Continuer','Continue')
  modal.showModal()
 }
@@ -75,7 +75,7 @@ function input(k,v){
  if(k==='N'&&v&&balls.length&&!tilt){
  heat+=1;beep(95)
  if(heat>2.5){tilt=1;save=0;say('TILT')}
- else{say(heat>1.5?'⚠ ⚠':'⚠');for(let b of balls)if(!b.lane){b.vx+=b.x<185?135:-135;b.vy-=115}}
+ else{say(heat>1.5?'⚠ ⚠':'⚠');for(let b of balls)if(!b.lane&&!b.track){b.vx+=b.x<185?135:-135;b.vy-=115}}
  }
  if(v&&(k==='L'||k==='R'))beep(140)
 }
@@ -91,7 +91,7 @@ for(let el of [board,L,R,D,N]){
  el.onlostpointercapture=e=>{if(ids[e.pointerId])input(ids[e.pointerId],false);delete ids[e.pointerId]}
 }
 function add(n){score+=n;if(score>high){high=score;try{localStorage.picnic=high}catch{}}}
-const walls=[],pads=[[117,160],[253,160],[185,258],[45,330],[325,330],[185,76]],flips=[]
+const walls=[],pads=[[117,160],[253,160],[185,258],[76,343],[325,330],[185,76]],flips=[]
 function rail(...p){for(let i=2;i<p.length;i+=2)walls.push([...p.slice(i-2,i+2),6])}
 rail(18,501,18,119,29,79,56,46,99,23,310,23,355,42,383,77,402,122,402,654)
 rail(365,658,365,136,352,110)
@@ -108,8 +108,8 @@ function hit(b,i){
  let n=(i<3?500:i<5?800:1200)*combo
  if(stage===0&&i<3||stage===1&&i>=3&&i<5)lit.add(i)
  if(stage===0&&lit.size===3){stage++;lit.clear();say(t('Vise les étoiles','Aim for stars'));n+=3000}
- else if(stage===1&&lit.size===2){stage++;lit.clear();say('MULTIBALL');balls.push({x:60,y:70,vx:300,vy:0});n+=6000}
- else if(stage===2&&i===5){stage=0;say('JACKPOT +25000');n+=25000}
+ else if(stage===1&&lit.size===2&&balls.length===1){stage++;lit.clear();say('MULTIBALL');balls.push({x:60,y:70,vx:300,vy:0});n+=6000}
+ else if(stage===2&&i===5){stage=3;say('JACKPOT +25000');n+=25000}
  add(n);beep(360+i*90+combo*40);fx.push([b.x,b.y,n,time])
 }
 function collide(b,x,y,X,Y,r,kick=0,w=0){
@@ -123,6 +123,38 @@ function collide(b,x,y,X,Y,r,kick=0,w=0){
  b.vx+=a*j;b.vy+=d*j
  return speed< -10
 }
+// Shared geometry for the raised rail and its animation.
+function rampPoint(q){
+ let u=1-q
+ return [104*u**3+3*120*q*u*u+3*34*q*q*u+43*q**3,
+ 316*u**3+3*137*q*u*u+3*179*q*q*u+392*q**3]
+}
+function mechanism(b){
+ if(b.track){
+  let ramp=b.track==='rail',q=Math.min(1,(time-b.entered)/(ramp?1.05:.65))
+  if(ramp)[b.x,b.y]=rampPoint(q)
+  if(q>=1){
+   b.track=null
+   if(ramp){
+    b.vx=0;b.vy=220
+    if(!tilt){add(2000);rampUntil=time+8;beep(790);say(t('Vise le trou !','Shoot the scoop!'))}
+   }else{b.x=256;b.y=340;b.vx=-156;b.vy=275;beep(310)}
+  }
+  return true
+ }
+ if(tilt||b.vy>=0)return false
+ if(Math.abs(b.x-104)<18&&b.y<=316&&b.y-b.vy*dt>316){
+  if(b.vy> -360){b.vy=160;beep(150);return true}
+  b.track='rail';beep(610)
+ }else if(Math.hypot(b.x-266,b.y-315)<15){
+  let bonus=time<rampUntil
+  b.track='scoop';b.x=266;b.y=315
+  add(bonus?10000:1500);say(bonus?'COMBO +10000':t('Panier +1500','Basket +1500'))
+  rampUntil=0;beep(bonus?960:490)
+ }else return false
+ b.entered=time;b.vx=b.vy=0
+ return true
+}
 function step(){
  time+=dt;heat=Math.max(0,heat-dt*.42)
  if(keys.D&&!balls.length)charge=Math.min(1,charge+dt)
@@ -131,6 +163,7 @@ function step(){
  f.line=[f.x,576,f.x+f.s*79*Math.cos(f.a),576+79*Math.sin(f.a),10,0,f.s*(f.a-old)/dt]
  }
  for(let b of balls){
+ if(b.track){mechanism(b);continue}
  b.vy+=780*dt;b.x+=b.vx*dt;b.y+=b.vy*dt
  if(b.lane&&(b.arc||b.y<137)){
  // Quarter-circle shooter guide
@@ -138,14 +171,14 @@ function step(){
  b.x=300+85*Math.cos(b.arc);b.y=137-85*Math.sin(b.arc)
  if(b.arc>=Math.PI/2){b.lane=false;b.vx=b.vy*.86;b.vy=-98}
  }
- if(b.lane)continue
+ if(b.lane||mechanism(b))continue
  if(b.x>349&&b.y>123){b.x=349;b.vx=-Math.abs(b.vx)}
  for(let l of walls)if(collide(b,...l.slice(0,5),l[5]?245:0)&&l[5]&&!tilt){add(150);beep(285)}
  for(let f of flips)collide(b,...f.line)
  pads.forEach(([x,y],i)=>{if(collide(b,x,y,x,y,i<3?30:19,240))hit(b,i)})
  let drag=Math.min(.9997,1330/Math.hypot(b.vx,b.vy));b.vx*=drag;b.vy*=drag
  }
- if(balls.length===2){
+ if(balls.length===2&&balls.every(b=>!b.track&&!b.lane)){
  let [a,b]=balls,x=a.x-b.x,y=a.y-b.y,m=Math.hypot(x,y)
  if(m>0&&m<20){
  x/=m;y/=m
@@ -157,6 +190,8 @@ function step(){
  }}
  if(balls.length){
  balls=balls.filter(b=>b.y<710)
+ if(balls.length<2&&stage>=2){stage=0;lit.clear();until=0}
+ if(!balls.length)rampUntil=0
  if(!balls.length){
  if(time<save){balls.push({x:385,y:583,vx:0,vy:-1300,lane:true});say(t('Bille sauvée','Ball saved'));save=0}
  else{tilt=heat=0;if(++life>3)popup(true)}
@@ -201,10 +236,10 @@ function draw(){
  if(i%5)oval(x,y,2,2,'#fff9dfaa')
  else{for(let a=0;a<6;a++)oval(x+6*Math.cos(a*1.047),y+6*Math.sin(a*1.047),4,4,cream);oval(x,y,4,4,gold)}
  }
- for(let s of [-1,1]){
+ for(let s of [1]){
  let x=185+s*104
  line(x,252,x-s*28,301,39,'#ffffff80')
- for(let j=0;j<3;j++)label('⌃',x-s*j*12,269+j*20,24,'#339982')
+ for(let j=0;j<2;j++)label('⌃',x-s*j*12,269+j*20,24,'#339982')
  }
  oval(185,418,89,29,'#ea866f')
  oval(185,412,91,28,cream,3)
@@ -213,6 +248,19 @@ function draw(){
  for(let i=0;i<3;i++){oval(149+i*36,470,14,14,i<=stage?gold:cream,2);label(['♥','★','♛'][i],149+i*36,476,16,i<=stage?red:ink)}
  label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',185,523,27)
  for(let [x,y,X,Y,r,k] of walls)bar(x,y,X,Y,r,k?red:mint)
+ // Wireform return and basket
+ for(let [width,color] of [[30,'#542d4199'],[26,'#fff6b8bf'],[20,'#48b9a2bb']]){
+  c.beginPath()
+  for(let i=0;i<=50;i++)c.lineTo(...rampPoint(i/50))
+  c.lineWidth=width;c.strokeStyle=color;c.stroke()
+ }
+ for(let q of [.1,.2,.3,.4,.5,.6,.7,.8,.9]){
+  let [x,y]=rampPoint(q);oval(x,y,3,3,cream)
+ }
+ bar(88,317,120,317,4,gold);label('↑',104,306,22,ink)
+ oval(266,315,23,21,time<rampUntil?gold:cream,3)
+ oval(266,315,17,15,ink)
+ label(time<rampUntil?Math.ceil(rampUntil-time):'↓',266,321,16,gold)
  for(let f of flips)if(f.line){bar(...f.line.slice(0,5),cream);line(...f.line.slice(0,4),8,red);oval(f.x,576,6,6,gold,2)}
  pads.forEach(([x,y],i)=>{
  let r=i<3?30:19,active=(i<3?0:i<5?1:2)===stage&&!lit.has(i)
@@ -232,16 +280,17 @@ function draw(){
  for(let i=0;i<7;i++)line(376,602+charge*32+i*(8-charge*5),395,609+charge*32+i*(8-charge*5),4,ink)
  bar(375,598+charge*32,395,598+charge*32,5,red)
  for(let b of balls.length?balls:[{x:385,y:582+charge*32}]){
+ if(b.track==='scoop'){oval(b.x,b.y,6,6,'#ab9baa');continue}
  let x=b.x,y=b.y,g=c.createRadialGradient(x-4,y-5,1,x,y,10)
  ;['white','#c4faff','#536188','#252337','#bdf9ff'].forEach((v,i)=>g.addColorStop(i/4,v))
  oval(x,y+4,11,10,'#4e283969');oval(x,y,10,10,g,2)
  }
  fx=fx.filter(([x,y,n,start])=>{let age=time-start;label('+'+n,x,y-14-age*50,16);return age<.6})
  line(43,653,330,653,49,ink)
- label(tilt?'TILT':time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥'][stage],186,660,18,cream)
+ label(tilt?'TILT':time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥','MULTIBALL ✓'][stage],186,660,18,cream)
  points.textContent=String(score).padStart(8,'0')
  best.textContent=t('Record ','Best ')+high+'  ·  '+t('Bille ','Ball ')+Math.min(3,life)+'/3'
- goal.textContent=['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000'][stage]
+ goal.textContent=['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000',t('Jackpot gagné','Jackpot won')][stage]
  tips.innerHTML=t('← → Batteurs · ↓ Lancer<br>Espace · Secouer<br>Échap · Pause','← → Flippers · ↓ Launch<br>Space · Nudge<br>Esc · Pause')
  D.textContent='↓ '+t('Lancer','Launch')
  for(let el of [L,R,D,N])el.classList.toggle('on',!!keys[el.id])

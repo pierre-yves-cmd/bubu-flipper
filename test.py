@@ -20,5 +20,47 @@ with sync_playwright() as p:
  page.wait_for_timeout(100)
  assert page.evaluate('document.body.scrollHeight<=innerHeight')
  print(page.evaluate("""()=>{let result=[];for(let i=0;i<=10;i++){reset();input('D',true);charge=i/10;input('D',false);while(time<25&&balls.length)step();result.push([i,Math.round(time),score,balls[0]?.x])}return result}"""))
- assert page.evaluate("""()=>{reset();balls=[{x:185,y:400,vx:0,vy:0}];for(let i=0;i<5;i++)hit(balls[0],i);if(balls.length!==2||stage!==2)return false;hit(balls[0],5);return stage===0&&score>=25000}""")
+ assert page.evaluate("""()=>{reset();balls=[{x:185,y:400,vx:0,vy:0}];for(let i=0;i<5;i++)hit(balls[0],i);if(balls.length!==2||stage!==2)return false;hit(balls[0],5);return stage===3&&score>=25000}""")
  assert page.evaluate("""()=>{reset();balls=[{x:138,y:572,vx:0,vy:100}];input('L',true);input('R',true);for(let i=0;i<14;i++)step();return balls[0].vy<0&&flips.every(f=>f.a<0)}""")
+ assert page.evaluate("""()=>{
+ reset()
+ const ball=(x,y,vy=0)=>({x,y,vx:0,vy})
+ balls=[ball(180,390)]
+ for(let n=0;n<100;n++)for(let i=0;i<6;i++){
+  hit(balls[0],i)
+  if(balls.length>2)return false
+ }
+ if(stage!==3||balls.length!==2)return false
+ balls[1].y=720;step()
+ if(stage!==0||balls.length!==1||life!==1)return false
+ for(let i=0;i<5;i++)hit(balls[0],i)
+ if(balls.length!==2)return false
+ balls.forEach(b=>b.y=720);step()
+ if(life!==2||balls.length)return false
+ reset();balls=[ball(104,317,-600)];step()
+ if(balls[0].track!=='rail')return false
+ for(let i=0;i<260;i++)step()
+ if(score!==2000||balls[0].track)return false
+ balls=[ball(266,330,-400)];step()
+ if(score!==12000||balls[0].track!=='scoop')return false
+ for(let i=0;i<165;i++)step()
+ if(balls[0].track||balls[0].vy<=0)return false
+ balls=[ball(104,316.2,-200)];step()
+ return balls[0].vy>0&&!balls[0].track
+ }""")
+ shots=page.evaluate("""()=>{
+ const found={}
+ for(let s of [1,-1])for(let x=112;x<=164;x+=2)for(let y=522;y<=575;y+=3){
+ reset();keys.L=keys.R=false;step()
+ balls=[{x:s===1?x:370-x,y,vx:0,vy:270}]
+ keys.L=keys.R=true
+ for(let i=0;i<150&&balls.length;i++){
+ step()
+ if(balls[0]?.track){found[balls[0].track]??=[s,x,y,i];break}
+ }
+ if(found.rail&&found.scoop)return found
+ }
+ return found
+ }""")
+ print(shots)
+ assert 'rail' in shots and 'scoop' in shots

@@ -2,7 +2,7 @@
 
 ![Berry Picnic](docs/game.png)
 
-[Adresse prévue sur GitHub Pages](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Règles](docs/RULE_SHEET.md)
+[Jouer sur GitHub Pages](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Règles](docs/RULE_SHEET.md)
 
 Aide la lapine et le renard à préparer leur goûter. Trois billes pour battre ton record local. Le bouton EN change la langue.
 
@@ -13,3 +13,8 @@ Ouvre index.html dans ton navigateur ou lance `python3 -m http.server 8000` puis
 Le fichier autonome index.html contient les commandes, les règles, la simulation et le rendu Canvas 2D. Dessins originaux et sons synthétisés avec Web Audio. Aucune licence de redistribution spécifiée.
 
 Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), puis Save.
+
+## Nouveautés 1.1
+Enchaîne la rampe de gauche et le trou de droite en huit secondes. Le multibille reste à deux billes jusqu’à la première perte.
+
+[Prompt initial](prompts/v1-original.txt) · [Prompt pour les prochaines tables](prompts/v2.md) · [Tests](docs/PLAYTEST_REPORT.md)
