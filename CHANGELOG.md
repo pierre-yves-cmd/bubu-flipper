@@ -2,3 +2,4 @@
 ## 1.1 — Rampe, trou éjecteur et combo de huit secondes. Correction du cumul de multibilles.
 ## V3 — Night Picnic, pont rose, orbite, spinner, JAM, qualification au batteur et Festival.
 ## V4 — Clairière Three.js, pistes en hauteur, troisième batteur, deux orbites, cascade et mini-plateau. V3 conservée sous v3/.
+## V5 — Décors WebP précalculés, projection 2,5D, compteur FPS et accès à la V4.

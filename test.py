@@ -1,11 +1,18 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from threading import Thread
+server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader'])
  page=b.new_page(viewport=dict(width=1100,height=820))
- page.on('pageerror',lambda e: print(e))
- page.set_content(Path('index.html').read_text().replace('<script src="vendor/three.min.js"></script>', '<script>'+Path('vendor/three.min.js').read_text()+'</script>').replace('<script src="table.js"></script>', '<script>'+Path('table.js').read_text()+'</script>'))
- page.wait_for_function("view.width>400 && view.style.display!=='none'")
+ errors=[]
+ page.on('pageerror',lambda e: errors.append(str(e)))
+ page.goto(url)
+ page.wait_for_function('flips[0].line && view.width>400')
+ page.wait_for_timeout(2150)
  page.screenshot(path='docs/game.png')
  page.keyboard.down('ArrowDown')
  page.wait_for_timeout(400)
@@ -65,6 +72,7 @@ with sync_playwright() as p:
  print(shots)
  assert set(shots)=={'rail','bridge','scoop','orbit','mill','falls','reverse'}
  page.evaluate("()=>{reset();keys.L=keys.R=false;step();draw()}")
+ page.wait_for_timeout(2150)
  page.screenshot(path="docs/mobile.png")
  assert page.evaluate("""()=>{
  reset();keys.L=keys.R=false
@@ -102,6 +110,19 @@ with sync_playwright() as p:
  for angle_value,level in [('25°','Eco'),('35°','Ultra')]:
   page.select_option('#angle',label=angle_value)
   page.select_option('#quality',label=level)
-  assert page.evaluate("()=>{renderTable();return !view.getContext('webgl2').isContextLost()}")
- page.select_option('#quality',label='Eco')
- print('Eco FPS (software)',page.evaluate("""async()=>{let start=performance.now();for(let i=0;i<20;i++)await new Promise(requestAnimationFrame);return 20000/(performance.now()-start)}"""))
+  page.wait_for_function('Math.round(pitch*180/Math.PI)===parseInt(angle.value)')
+ for version in ['v4/', '']:
+  page.goto(url+version)
+  page.wait_for_function('flips[0].line && view.width>400')
+  page.keyboard.down('ArrowDown')
+  page.wait_for_timeout(500)
+  page.keyboard.up('ArrowDown')
+  print(page.title(),page.evaluate("""async()=>{
+    let start=performance.now(),now=start,gaps=[]
+    while(now-start<8000){
+      await new Promise(requestAnimationFrame)
+      let next=performance.now();gaps.push(next-now);now=next
+    }
+    return {fps:1000*gaps.length/(now-start),p95:gaps.sort((a,b)=>a-b)[Math.floor(.95*gaps.length)]}
+  }"""))
+ assert not errors,errors

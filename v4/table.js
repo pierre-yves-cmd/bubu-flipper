@@ -176,6 +176,6 @@ function createTable(T){
 let renderTable
 try{renderTable=createTable(THREE)}catch(error){
  console.error(error);view.style.display='none'
- let link=document.createElement('a');link.href='v3/';link.textContent='WebGL indisponible • Jouer en 2D / Play in 2D';view.after(link)
+ let link=document.createElement('a');link.href='../v3/';link.textContent='WebGL indisponible • Jouer en 2D / Play in 2D';view.after(link)
  renderTable=()=>{}
 }
