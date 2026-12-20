@@ -55,6 +55,31 @@ with sync_playwright() as p:
  balls=[ball(104,316.2,-200)];step()
  return balls[0].vy>0&&!balls[0].track
  }""")
+ direct=page.evaluate("""()=>{
+ const counts=[{},{}],old=collide
+ let contact
+ collide=(...args)=>{let hit=old(...args);if(hit)contact=args;return hit}
+ for(let s of [1,-1])for(let x=119;x<=163;x+=2)for(let y=499;y<=580;y+=2){
+ reset();keys.L=keys.R=false;step()
+ balls=[{x:s===1?x:370-x,y,vx:0,vy:270}]
+ keys[s===1?'L':'R']=true
+ let b=balls[0],name,aim=false
+ for(let i=0;i<180;i++){
+ contact=null;step()
+ if(!aim){if(b.aimed)aim=true;continue}
+ if(b.track){name=b.track;break}
+ if(contact){name='hit'+contact[1]+','+contact[2];break}
+ if(b.vy>0)break
+ }
+ let row=counts[s===1?0:1]
+ if(name)row[name]=(row[name]||0)+1
+ }
+ collide=old;return counts
+ }""")
+ print('First contact after single bat',direct)
+ for row in direct:
+  assert all(row.get(target,0)>0 for target in ['rail','mill','bridge','scoop','falls'])
+ assert all(any(row.get('hit'+xy,0) for row in direct) for xy in ['105,149','265,149','185,253','55,365','315,354'])
  shots=page.evaluate("""()=>{
  const found={}
  for(let s of [1,-1])for(let x=102;x<=166;x++)for(let y=513;y<=575;y++){
@@ -88,7 +113,7 @@ with sync_playwright() as p:
   balls=[{x,y:214,vx:0,vy:-500}];step()
  }
  if(drops!==7||score!==8000)return false
- balls=[{x:132,y:223,vx:0,vy:-450}];step()
+ balls=[{x:121,y:223,vx:0,vy:-450}];step()
  if(score!==8600)return false
  balls=[{x:342,y:269,vx:0,vy:-600}]
  for(let i=0;i<210;i++)step()
@@ -102,12 +127,12 @@ with sync_playwright() as p:
  for(let i=0;i<580;i++)step()
  if(balls[0].track||score!==(pressed?10000:3000))return false
  }
- keys.R=false;reset();balls=[{x:64,y:289,vx:0,vy:-170}]
+ keys.R=false;reset();balls=[{x:62,y:329,vx:0,vy:-170}]
  step();if(balls[0].track!=='falls')return false
  for(let i=0;i<185;i++)step()
  return balls[0].vy>0&&score===2200
  }""")
- for angle_value,level in [('25°','Eco'),('35°','Ultra')]:
+ for angle_value,level in [('25°','Eco'),('30°','HD'),('35°','Ultra')]:
   page.select_option('#angle',label=angle_value)
   page.select_option('#quality',label=level)
   page.wait_for_function('Math.round(pitch*180/Math.PI)===parseInt(angle.value)')

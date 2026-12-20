@@ -10,3 +10,8 @@ Chromium avec SwiftShader sans GPU matériel, 7 à 9 images/s sur 20 trames Eco.
 
 ## V5
 Chromium sous Linux, rendu logiciel, fenêtre 375 × 740, HD, 30°. Sur huit secondes après relâchement du lanceur, 6,5 images/s en V4 et 60,1 en V5. Le 95e centile du temps entre deux appels requestAnimationFrame passe de 183,2 à 17,4 ms. Cette mesure inclut les éventuels temps d'attente entre billes. Elle ne mesure pas directement la latence tactile. Aucun téléphone physique testé. Les sept entrées, la limite de deux billes, les trois angles et le bonus supérieur passent les tests.
+
+## V6 • Visée à 35°
+Chromium logiciel, 375 × 740, HD, 35°, huit secondes. 59,95 images/s et 17,7 ms au 95e centile. La comparaison V4 garde son angle initial de 30°. Aucun essai V6 sur téléphone physique.
+
+Test de premier contact après renvoi avec un seul batteur inférieur actif. 943 positions initiales par côté, vitesse verticale 270. Les deux côtés permettent d’atteindre les trois rampes et les deux trous. Le tir du batteur droit vers la rampe gauche reste étroit avec une seule réussite dans ce balayage. Les deux étoiles et les trois fraises sont atteintes directement depuis au moins un côté. Les deux orbites sont atteintes avec rebonds dans le second test. Ces essais de géométrie ne mesurent pas la difficulté en partie réelle.

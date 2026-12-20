@@ -1,5 +1,6 @@
 # Berry Picnic · Pinball
 
+**V6** · [Jouer à 35°](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Vue mobile](docs/mobile.png) · [Prompt de référence](prompts/v6.md) · [Essais](docs/PLAYTEST_REPORT.md)
 ![Berry Picnic](docs/game.png)
 
 [Jouer sur GitHub Pages](https://pierre-yves-cmd.github.io/bubu-flipper/) · [Règles](docs/RULE_SHEET.md)

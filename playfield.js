@@ -4,10 +4,10 @@ function camera(degrees){
  pitch=degrees*Math.PI/180
  cos=Math.cos(pitch);sin=Math.sin(pitch)
 }
-camera(30)
+camera(35)
 angle.onchange=async()=>{
  const degrees=parseInt(angle.value),image=new Image()
- image.src='assets/night-'+degrees+'.webp'
+ image.src='assets/v6-'+degrees+'.webp'
  await image.decode()
  if(parseInt(angle.value)!==degrees)return
  view.style.backgroundImage='url('+image.src+')'
@@ -33,12 +33,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const durations={mill:.85,exit:.9,rail:1.05,bridge:1.28,reverse:.79,orbit:.86}
 function ballHeight(b){
  if(!b.track)return 0
- if(b.track==='loft')return 49
+ if(b.track==='loft')return 25
  if(!durations[b.track])return -5
  const q=Math.min(1,(time-b.entered)/durations[b.track])
- if(b.track==='mill')return 49*q
- if(b.track==='exit')return 49*(1-q)
- return ({reverse:6,rail:39,bridge:64,orbit:12}[b.track])*Math.sin(q*Math.PI)
+ return railHeight(b.track,q)
 }
 function marble(b){
  const h=ballHeight(b),[x,y,k]=project(b.x,b.y,h+11),r=k*(h<0?6:10)
@@ -56,14 +54,75 @@ function renderTable(){
   for(let i=0;i<4;i++){c.rotate(Math.PI/2);bar(6,0,29,0,3,cream)}
   oval(0,0,6,6,red,1)
  })
+ // The logo is printed on the playfield, outside the shot mouths.
+ local(185,419,0,()=>{
+  c.rotate(-.07)
+  c.font='italic 900 29px Georgia'
+  c.strokeStyle=ink;c.lineWidth=7;c.strokeText('Berry Picnic',0,2)
+  c.strokeStyle='#c13b61';c.lineWidth=4;c.strokeText('Berry Picnic',0,0)
+  c.fillStyle=cream;c.fillText('Berry Picnic',0,0)
+  for(let s of [-1,1])label('✦',s*61,21,12,gold)
+ })
+ // Water and timber give the two scoops different visual landmarks.
+ local(62,315,0,()=>{
+  for(let i=0;i<5;i++){
+   let x=(i-2)*5
+   line(x-4,-47,x,-9,4,['#2489a8','#47c8d7','#9efcff'][i%3])
+   let y=-45+(reduced.matches?i*4:(time*58+i*13)%26)
+   line(x-3,y,x-2,y+5,1.8,cream)
+  }
+ })
+ local(266,315,0,()=>{
+  c.beginPath();c.arc(0,-11,16,Math.PI,2*Math.PI);c.strokeStyle='#e99c4a';c.lineWidth=4;c.stroke()
+  for(let j=0;j<3;j++)line(-15+j*2,9+j*5,15-j*2,9+j*5,4,j%2?'#f7b755':'#ca7438')
+ })
+ const needRamp=stage===1&&lit.size===2&&!qualified
+ for(let track of ['reverse','rail','mill','bridge','orbit']){
+  const [x,y]=pathPoint(track,0)
+  const color={reverse:mint,rail:mint,mill:gold,bridge:'#ff91ba',orbit:gold}[track]
+  local(x,y,6,()=>{
+   let w={reverse:10,rail:18,mill:16,bridge:17,orbit:13}[track]
+   if(track==='orbit')c.translate(-6,0)
+   c.beginPath();c.moveTo(-w,0);c.lineTo(-10,-19);c.lineTo(10,-19);c.lineTo(w,0);c.closePath()
+   c.fillStyle=ink;c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke()
+   for(let j=0;j<3;j++)line(-7-j*2,j*5-15,7+j*2,j*5-15,1.5,color)
+   line(-w,0,w,0,6,ink);line(-w,0,w,0,2,color)
+   for(let s of [-1,1])oval(w*s,0,3,3,cream,1)
+   for(let i=0;i<(needRamp?2:1);i++){
+    let d=10+12*i+(needRamp?pulse*2:0)
+    for(let s of [-1,1]){
+     line(0,d,8*s,d+8,8,ink)
+     line(0,d,8*s,d+8,4,needRamp?cream:color)
+    }
+   }
+  })
+ }
+ for(let [x,y,col] of [[62,315,mint],[266,315,gold]])local(x,y,3,()=>{
+  oval(0,0,18,18,col,2);oval(0,0,15,15,'#070d26');oval(0,4,12,9,'#292141')
+  label('↓',0,7,20,col)
+ })
  pads.forEach(([x,y],i)=>{
-  let done=lit.has(i)
-  if((i<3?0:i<5?1:2)!==stage&&!done)return
-  local(x,y,i<3?14:1,()=>{
-   let r=(i<3?32:21)+pulse
+  let done=lit.has(i),active=(i<3?0:i<5?1:2)===stage&&!done
+  local(x,y,i<3?12:9,()=>{
+   if(i<3){
+    for(let j=-1;j<2;j++)for(let row=0;row<2;row++){
+     let dx=j*(row?8:12)
+     oval(dx,row*8-5,1.4,2.4,'#ffeaaa',0,dx*.026)
+    }
+   }
+   if(i>=3){
+    oval(0,5,21,21,'#aa4e30',2)
+    oval(0,0,21,21,active?cream:gold,2)
+    oval(0,0,17,17,i===5?'#c83258':'#6b2751')
+    label(i===5?'♥':'★',0,9,24,active?cream:gold)
+   }
+   if(!done&&!active)return
+   let r=(i<3?31:24)+pulse
    c.strokeStyle=done?mint:gold;c.lineWidth=3
    c.beginPath();c.arc(0,0,r,0,7);c.stroke()
-   if(done){oval(18,-12,10,10,mint,1);label('✓',18,-6,16)}
+   if(active){
+    for(let j=0;j<8;j++)oval(r*Math.cos(j*.7854),r*Math.sin(j*.7854),2,2,cream)
+   }else{oval(16,-10,11,11,mint,1);label('✓',16,-4,17,ink)}
   })
  })
  for(let i=0;i<3;i++){
@@ -71,11 +130,11 @@ function renderTable(){
    bar(-6,0,6,0,7,drops&(1<<i)?'#473751':gold)
    if(!(drops&(1<<i)))label('JAM'[i],0,4,11)
   })
-  local(149+i*36,470,0,()=>{
-   oval(0,0,14,14,i<=stage?gold:cream,2);label(['♥','★','♛'][i],0,6,16,i<=stage?red:ink)
+  local(149+i*36,475,0,()=>{
+   oval(0,0,14,14,i<=stage?gold:cream,2);label(['●','★','♥'][i],0,6,16,i<=stage?red:ink)
   })
  }
- local(132,222,2,()=>{
+ local(121,222,2,()=>{
   bar(-14,0,14,0,2,cream)
   oval(0,0,11,2+8*Math.abs(Math.cos(Math.max(0,spinEnd-time)*23)),red,1)
   label('✦',0,4,11,cream)
@@ -88,9 +147,11 @@ function renderTable(){
  local(185,515,1,()=>label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',0,0,24,gold))
  for(let f of flips)if(f.line){
   let [x,y,X,Y,r]=f.line
-  local(x,y,12,()=>{
-   bar(0,0,X-x,Y-y,r,cream);line(0,0,X-x,Y-y,r*.82,red);oval(0,0,r*.6,r*.6,gold,2)
-  })
+  const [u,v,k]=project(x,y,12),[U,V]=project(X,Y,12)
+  bar(u,v,U,V,r*k,cream)
+  line(u,v,U,V,r*k*.84,red)
+  line(u,v-2,U,V-2,1.5,'#ffb5ab')
+  oval(u,v,r*.67*k,r*.67*k,gold,2);oval(u,v,2,2,ink)
  }
  if(charge)local(385,541,1,()=>{
   line(0,0,0,-charge*380,11,mint);line(0,-236,0,-296,10,gold)

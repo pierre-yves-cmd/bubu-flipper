@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Berry Picnic • V5</title>
+<title>Berry Picnic • V6</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}
 body{margin:0;height:100dvh;display:flex;justify-content:center;align-items:center;gap:5vw;background:radial-gradient(ellipse at 60% 40%,#293050,#100e24 77%);color:#fff3dc;font:bold 16px system-ui}
@@ -27,11 +27,11 @@ aside{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px
 a{color:inherit}select{color:inherit;background:#211e39;border:1px solid #736492;border-radius:7px;padding:4px}
 @media(max-aspect-ratio:1/1){aside{margin:2px auto}article{width:min(99vw,calc((100dvh - 188px)*.70))}}
 </style>
-<main><h1>Berry<br>Picnic</h1><small>★ NIGHT V5 ★</small>
+<main><h1>Berry<br>Picnic</h1><small>★ NIGHT V6 ★</small>
 <section>SCORE<strong id="points">00000000</strong><span id="best"></span></section>
 <nav><button id="lang">EN</button><button id="sound" aria-label="Audio">♫</button><button id="help">?</button><button id="pause" aria-label="Pause">II</button></nav>
-<p id="goal"></p><p id="tips"></p><aside><select id="angle" aria-label="Angle"><option>25°</option><option selected>30°</option><option>35°</option></select><select id="quality" aria-label="Qualité / Quality"><option>Eco</option><option selected>HD</option><option>Ultra</option></select><span id="fps">– FPS</span><a href="v4/">V4</a></aside></main>
-<article><canvas id="view" style="background-image:url(assets/night-30.webp)"></canvas>
+<p id="goal"></p><p id="tips"></p><aside><select id="angle" aria-label="Angle"><option>25°</option><option>30°</option><option selected>35°</option></select><select id="quality" aria-label="Qualité / Quality"><option>Eco</option><option selected>HD</option><option>Ultra</option></select><span id="fps">– FPS</span><a href="v4/">V4</a></aside></main>
+<article><canvas id="view" style="background-image:url(assets/v6-35.webp)"></canvas>
 <footer><button id="L">←</button><button id="D"></button><button id="N">Nudge</button><button id="R">→</button></footer></article>
 <dialog id="modal"><h2 id="heading"></h2><p id="info"></p><button id="resume">→</button></dialog>
 <script>
@@ -106,7 +106,7 @@ function add(n){
  score+=n*(festival>time?2:1)
  if(score>high){high=score;if(!recordTimer)recordTimer=setTimeout(saveRecord,500)}
 }
-const walls=[],pads=[[117,160],[253,160],[185,258],[76,343],[325,330],[185,64]],flips=[]
+const walls=[],pads=[[105,149],[265,149],[185,253],[55,365],[315,354],[185,68]],flips=[]
 function rail(...p){for(let i=2;i<p.length;i+=2)walls.push([...p.slice(i-2,i+2),6])}
 rail(18,501,18,119,29,79,56,46,99,23,310,23,355,42,383,77,402,122,402,654)
 rail(365,658,365,136,352,110)
@@ -122,7 +122,7 @@ function tryMultiball(){
  stage=2;lit.clear();say('MULTIBALL')
  balls.push({x:60,y:70,vx:300,vy:0});add(6000)
 }
-flips.push({x:307,y:410,len:53,s:-1,a:.42,k:"R"})
+flips.push({x:303,y:430,len:47,s:-1,a:.42,k:"R"})
 function hit(b,i){
  if(tilt)return
  combo=time-lastHit<1.6?Math.min(5,combo+1):1;lastHit=time
@@ -142,26 +142,41 @@ function collide(b,x,y,X,Y,r,kick=0,w=0){
  if(speed>=0)return
  let j=-speed*(w?1.46:1.68)+kick
  b.vx+=a*j;b.vy+=d*j
+ // Limit sidespin on a rising lower bat. Keep entry momentum and impact speed.
+ if(w*u<0&&Math.abs(u)>60&&d<-.65&&h>.24){
+  let speedOut=Math.hypot(b.vx,b.vy)
+  let launch=.52*Math.atan2(b.vx,-b.vy)+Math.sign(u)*(.16+.27*(.65-h))
+  b.vx=Math.sin(launch)*speedOut;b.vy=-Math.cos(launch)*speedOut
+ }
  return speed< -10
 }
 // Shared geometry for the raised rail and its animation.
 function rampPoint(q){
  let u=1-q
- return [104*u**3+3*120*q*u*u+3*34*q*q*u+43*q**3,
- 316*u**3+3*137*q*u*u+3*179*q*q*u+392*q**3]
+ return [104*u**3+3*124*q*u*u+3*30*q*q*u+39*q**3,
+ 316*u**3+3*192*q*u*u+3*184*q*q*u+392*q**3]
 }
 function pathPoint(track,q){
  if(track==='reverse')return [185-144*Math.cos(Math.PI*q),206-149*Math.sin(Math.PI*q)]
  if(track==='rail')return rampPoint(q)
- if(track==='mill')return [155-28*Math.sin(q*Math.PI),316-191*q]
- if(track==='exit')return [210+118*q,155+235*q-91*Math.sin(q*Math.PI)]
+ if(track==='mill')return [155-6*Math.sin(q*Math.PI),316-191*q]
+ if(track==='exit'){
+  if(q>=.4)return pathPoint('bridge',q)
+  let t=q/.4,[x,y]=pathPoint('bridge',.4)
+  return [210+(x-210)*t,155+(y-155)*t]
+ }
 
  let u=1-q
- if(track==='bridge')return [218*u**3+3*250*u*u*q+3*303*u*q*q+327*q**3,
- 316*u**3+3*129*u*u*q+3*116*u*q*q+394*q**3]
+ if(track==='bridge')return [218*u**3+3*250*u*u*q+3*327*u*q*q+337*q**3,
+ 316*u**3+3*191*u*u*q+3*191*u*q*q+394*q**3]
  // Two quarter turns around the top arch
  let a=q*Math.PI
  return [191+151*Math.cos(a),228+40*u**4-192*Math.sin(a)]
+}
+function railHeight(track,q){
+ if(track==='mill')return 25*q
+ if(track==='exit')return q<.4?25+(41*Math.sin(.4*Math.PI)-25)*q/.4:railHeight('bridge',q)
+ return ({reverse:6,rail:32,bridge:41,orbit:12}[track])*Math.sin(q*Math.PI)
 }
 function mechanism(b){
  if(b.track==='loft'){
@@ -170,15 +185,19 @@ function mechanism(b){
   if(b.y<112)b.vy=Math.abs(b.vy)
   if(!b.bonus&&Math.hypot(b.x-185,b.y-123)<10){b.bonus=true;if(!tilt){add(7000);say('★ +7000');beep(890)}}
   if(b.y>=155){
-   b.exitX=b.x;b.track='exit';b.entered=time
+   b.offset=0;b.exitX=b.x;b.track='exit';b.entered=time
   }
   return true
  }
  if(b.track){
   let track=b.track,travel=!['scoop','falls'].includes(track)
   let q=Math.min(1,(time-b.entered)/({mill:.85,exit:.9,falls:.75,rail:1.05,bridge:1.28,reverse:.79,orbit:.86,scoop:.65}[track]))
-  if(travel)[b.x,b.y]=pathPoint(track,q)
-  if(track==='exit')b.x+=(b.exitX-210)*(1-q)
+  if(travel){
+    let [x,y]=pathPoint(track,q)
+    b.x=x+(b.offset||0)*Math.max(0,1-q*10)
+    b.y=y
+   }
+  if(track==='exit')b.x+=(b.exitX-210)*Math.max(0,1-4*q)
   if(q>=1){
    if(track==='mill'){
     b.track='loft';b.vx=51+(keys.R?94:0);b.vy=-60;b.bonus=false;return true
@@ -197,12 +216,12 @@ function mechanism(b){
      }
     }
     b.aimed=false
-   }else if(track==="falls"){b.x=86;b.y=381;b.vx=130;b.vy=220;beep(400)}else{b.x=256;b.y=340;b.vx=-156;b.vy=275;beep(310)}
+   }else if(track==="falls"){b.x=98;b.y=397;b.vx=130;b.vy=220;beep(400)}else{b.x=256;b.y=340;b.vx=-156;b.vy=275;beep(310)}
   }
   return true
  }
  if(tilt)return false
- if(Math.abs(b.x-132)<15&&(b.y-222)*(b.y-b.vy*dt-222)<=0&&Math.abs(b.vy)>60){
+ if(Math.abs(b.x-121)<15&&(b.y-222)*(b.y-b.vy*dt-222)<=0&&Math.abs(b.vy)>60){
   spinEnd=time+1;add(600);beep(680);b.vy*=.93
  }
  for(let i=0;i<3;i++){
@@ -213,13 +232,13 @@ function mechanism(b){
   }
  }
  if(b.vy>=0)return false
- if(b.x<50&&b.y<=206&&b.y-b.vy*dt>206&&b.vy< -350){
+ if(b.x<51&&b.y<=206&&b.y-b.vy*dt>206&&b.vy< -350){
   b.track='reverse';beep(540)
- }else if(Math.abs(b.x-155)<16&&b.y<=316&&b.y-b.vy*dt>316&&b.vy< (spinEnd>time?-200:-480)){
+ }else if(Math.abs(b.x-155)<16&&b.y<=316&&b.y-b.vy*dt>316&&b.vy< (spinEnd>time?-200:-420)){
   b.track='mill';beep(830)
- }else if(Math.hypot(b.x-64,b.y-275)<15){
-  b.track='falls';b.x=64;b.y=275;add(2200);say('+2200');beep(370)
- }else if(b.x>323&&b.y<=268&&b.y-b.vy*dt>268&&b.vy< -435){
+ }else if(Math.hypot(b.x-62,b.y-315)<15){
+  b.track='falls';b.x=62;b.y=315;add(2200);say('+2200');beep(370)
+ }else if(b.x>322&&b.y<=268&&b.y-b.vy*dt>268&&b.vy< -435){
   b.track='orbit';beep(580)
  }else if(Math.abs(b.x-218)<17&&b.y<=316&&b.y-b.vy*dt>316){
   if(b.vy> -470){b.vy=170;beep(155);return true}
@@ -233,6 +252,7 @@ function mechanism(b){
   add(bonus?10000:1500);say(bonus?'COMBO +10000':t('Panier +1500','Basket +1500'))
   rampUntil=0;beep(bonus?960:490)
  }else return false
+ b.offset=['falls','scoop'].includes(b.track)?0:b.x-pathPoint(b.track,0)[0]
  b.entered=time;b.vx=b.vy=0
  return true
 }

@@ -3,3 +3,4 @@
 ## V3 — Night Picnic, pont rose, orbite, spinner, JAM, qualification au batteur et Festival.
 ## V4 — Clairière Three.js, pistes en hauteur, troisième batteur, deux orbites, cascade et mini-plateau. V3 conservée sous v3/.
 ## V5 — Décors WebP précalculés, projection 2,5D, compteur FPS et accès à la V4.
+## V6 — Tir à 35°, rampes dégagées, cibles déplacées, mascottes latérales et tests de premier contact.
