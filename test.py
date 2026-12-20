@@ -20,20 +20,20 @@ with sync_playwright() as p:
  page.wait_for_timeout(100)
  assert page.evaluate('document.body.scrollHeight<=innerHeight')
  print(page.evaluate("""()=>{let result=[];for(let i=0;i<=10;i++){reset();input('D',true);charge=i/10;input('D',false);while(time<25&&balls.length)step();result.push([i,Math.round(time),score,balls[0]?.x])}return result}"""))
- assert page.evaluate("""()=>{reset();balls=[{x:185,y:400,vx:0,vy:0}];for(let i=0;i<5;i++)hit(balls[0],i);if(balls.length!==2||stage!==2)return false;hit(balls[0],5);return stage===3&&score>=25000}""")
+ assert page.evaluate("""()=>{reset();balls=[{x:185,y:400,vx:0,vy:0}];qualified=true;for(let i=0;i<5;i++)hit(balls[0],i);if(balls.length!==2||stage!==2)return false;hit(balls[0],5);return stage===3&&score>=25000}""")
  assert page.evaluate("""()=>{reset();balls=[{x:138,y:572,vx:0,vy:100}];input('L',true);input('R',true);for(let i=0;i<14;i++)step();return balls[0].vy<0&&flips.every(f=>f.a<0)}""")
  assert page.evaluate("""()=>{
  reset()
  const ball=(x,y,vy=0)=>({x,y,vx:0,vy})
  balls=[ball(180,390)]
- for(let n=0;n<100;n++)for(let i=0;i<6;i++){
+ qualified=true;for(let n=0;n<100;n++)for(let i=0;i<6;i++){
   hit(balls[0],i)
   if(balls.length>2)return false
  }
  if(stage!==3||balls.length!==2)return false
  balls[1].y=720;step()
  if(stage!==0||balls.length!==1||life!==1)return false
- for(let i=0;i<5;i++)hit(balls[0],i)
+ qualified=true;for(let i=0;i<5;i++)hit(balls[0],i)
  if(balls.length!==2)return false
  balls.forEach(b=>b.y=720);step()
  if(life!==2||balls.length)return false
@@ -58,9 +58,31 @@ with sync_playwright() as p:
  step()
  if(balls[0]?.track){found[balls[0].track]??=[s,x,y,i];break}
  }
- if(found.rail&&found.scoop)return found
+ if(found.rail&&found.scoop&&found.bridge&&found.orbit)return found
  }
  return found
  }""")
  print(shots)
- assert 'rail' in shots and 'scoop' in shots
+ assert set(shots)=={'rail','bridge','scoop','orbit'}
+ page.evaluate("()=>{reset();keys.L=keys.R=false;step();draw()}")
+ page.screenshot(path="docs/mobile.png")
+ assert page.evaluate("""()=>{
+ reset();keys.L=keys.R=false
+ balls=[{x:218,y:317,vx:0,vy:-600,aimed:true}]
+ for(let i=0;i<5;i++)hit(balls[0],i)
+ if(balls.length!==1)return false
+ step()
+ if(balls[0].track!=='bridge')return false
+ for(let i=0;i<310;i++)step()
+ if(balls.length!==2||stage!==2)return false
+ reset()
+ for(let x of [161,185,209]){
+  balls=[{x,y:214,vx:0,vy:-500}];step()
+ }
+ if(drops!==7||score!==8000)return false
+ balls=[{x:132,y:223,vx:0,vy:-450}];step()
+ if(score!==8600)return false
+ balls=[{x:342,y:269,vx:0,vy:-600}]
+ for(let i=0;i<210;i++)step()
+ return balls[0].x===40&&score===12100&&!qualified
+ }""")

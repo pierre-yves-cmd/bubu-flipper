@@ -1,38 +1,39 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Berry Picnic • Pinball</title>
+<title>Berry Picnic • V3</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}
-body{margin:0;height:100dvh;display:flex;justify-content:center;align-items:center;gap:5vw;background:linear-gradient(90deg,#ff838419 50%,transparent 50%),linear-gradient(#ff838419 50%,transparent 50%),#fff6df;background-size:48px 48px;color:#522e40;font:bold 16px system-ui}
+body{margin:0;height:100dvh;display:flex;justify-content:center;align-items:center;gap:5vw;background:radial-gradient(ellipse at 60% 40%,#293050,#100e24 77%);color:#fff3dc;font:bold 16px system-ui}
 main{width:274px;text-align:center}
 h1{font:italic 1000 76px/.79 Georgia;color:#eb4660;letter-spacing:-5px;-webkit-text-stroke:9px #fffbee;paint-order:stroke;filter:drop-shadow(0 5px #833948);transform:rotate(-7deg);margin:0 0 29px}
-small{letter-spacing:5px;color:#226c5b}
-section{margin:22px 0;background:#502d40;color:#fff4d6;border-radius:22px;padding:17px;box-shadow:0 5px #321f2a}
+small{letter-spacing:5px;color:#7dfade}
+section{margin:22px 0;background:#211e39;border:2px solid #73557e;color:#fff4d6;border-radius:22px;padding:17px;box-shadow:0 5px #321f2a}
 strong{display:block;color:#ffdd7c;font:bold 40px monospace}
 p{line-height:1.55}
-button{color:inherit;background:#fffbea;border:2px solid #562e40;border-radius:15px;box-shadow:0 4px #562e40;font:bold 16px system-ui;min-width:45px;padding:9px;cursor:pointer}
+button{color:#452039;background:#fffbea;border:2px solid #562e40;border-radius:15px;box-shadow:0 4px #562e40;font:bold 16px system-ui;min-width:45px;padding:9px;cursor:pointer}
 button:active,.on{transform:translateY(3px);box-shadow:none;background:#ffdd7c}
 article{width:min(96vw,53dvh,52vw);text-align:center}
 canvas{display:block;width:100%;border-radius:24px;box-shadow:0 6px #622e40,0 11px 22px #72333840}
 footer,nav{display:flex;gap:7px;justify-content:center;margin-top:14px}
 footer button{flex:1;background:#79dac0}
 #D{flex:1.6;background:#ff7484}
-dialog{background:#fffae9;border:4px solid;border-radius:22px;max-width:min(90vw,360px);text-align:center;color:inherit}
+dialog{background:#fffae9;border:4px solid;border-radius:22px;max-width:min(90vw,360px);text-align:center;color:#452039}
 dialog::backdrop{background:#32162399}
 @media(max-aspect-ratio:1/1),(max-height:550px){
 body{flex-direction:column;gap:8px}main{width:min(96vw,52dvh);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
 h1,small,#tips{display:none}section{margin:0;padding:5px 9px;border-radius:12px;font-size:10px}strong{font-size:20px}nav{margin:0;gap:4px}nav button{min-width:32px;padding:6px;font-size:14px}#goal{margin:5px auto 0;width:100%;font-size:13px}article{width:min(96vw,calc((100dvh - 155px)*.59))}footer button{padding:9px 3px;font-size:13px}}
 @media(max-height:550px) and (orientation:landscape){body{flex-direction:row}article{width:49dvh}main{width:40vw}nav{flex-wrap:wrap}footer{width:43vw;position:absolute;left:2vw;bottom:15px}}
 </style>
-<main><h1>Berry<br>Picnic</h1><small>★ PINBALL ★</small>
+<main><h1>Berry<br>Picnic</h1><small>★ NIGHT V3 ★</small>
 <section>SCORE<strong id="points">00000000</strong><span id="best"></span></section>
-<nav><button id="lang">EN</button><button id="sound" aria-label="Audio">♫</button><button id="help">?</button><button id="pause" aria-label="Pause">Ⅱ</button></nav>
+<nav><button id="lang">EN</button><button id="sound" aria-label="Audio">♫</button><button id="help">?</button><button id="pause" aria-label="Pause">II</button></nav>
 <p id="goal"></p><p id="tips"></p></main>
 <article><canvas id="board" width="840" height="1400"></canvas>
-<footer><button id="L">◀︎</button><button id="D"></button><button id="N">Nudge</button><button id="R">▶︎</button></footer></article>
-<dialog id="modal"><h2 id="heading"></h2><p id="info"></p><button id="resume">▶︎</button></dialog>
+<footer><button id="L">←</button><button id="D"></button><button id="N">Nudge</button><button id="R">→</button></footer></article>
+<dialog id="modal"><h2 id="heading"></h2><p id="info"></p><button id="resume">→</button></dialog>
 <script>
-const c=board.getContext('2d'),ink='#542d41',cream='#fff9df',red='#ff526b',mint='#55c9aa',gold='#ffd361',keys={},dt=1/240
+const c=board.getContext('2d'),ink='#261932',cream='#fff9df',red='#ff526b',mint='#55c9aa',gold='#ffd361',keys={},dt=1/240
 c.scale(2,2);c.lineCap=c.lineJoin='round';c.textAlign='center'
+let rearm,drops,spinEnd,festival,qualified
 let en=false,audio,mute=false,balls,score,life,stage,rampUntil,lit,charge,time,heat,tilt,save,combo,lastHit,notice,until,over,high=0,fx=[]
 try{high=+localStorage.picnic||0}catch{}
 const t=(a,b)=>en?b:a
@@ -43,6 +44,7 @@ function beep(f){
  o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.25)
 }
 function reset(){
+ drops=spinEnd=festival=0;qualified=false
  balls=[];score=stage=rampUntil=charge=time=heat=tilt=save=combo=until=0;life=1;lit=new Set();lastHit=-5;over=false;fx=[]
 }
 reset()
@@ -50,7 +52,7 @@ function say(s){notice=s;until=time+1.4}
 function popup(end=false,rules=false){
  over=end;for(let k in keys)keys[k]=false;charge=0
  heading.textContent=end?t('Partie terminée','Game over'):rules?'Berry Picnic':'Pause'
- info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Rampe gauche puis trou droit en 8 s = 10 000 points. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Left ramp then right scoop within 8 s = 10,000 points. Hit all three berries, light both stars, then aim for the heart in multiball.')
+ info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Tir au batteur sur rampe ou orbite requis pour le multibille. Rampe puis trou droit en 8 s = 10 000 points. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Shoot a ramp or orbit with a flipper for multiball. Ramp then right scoop within 8 s = 10,000 points. Hit all three berries, light both stars, then aim for the heart in multiball.')
  resume.textContent=end?t('Rejouer','Replay'):t('Continuer','Continue')
  modal.showModal()
 }
@@ -90,7 +92,7 @@ for(let el of [board,L,R,D,N]){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);input(ids[e.pointerId]=el===board?(e.clientX<el.getBoundingClientRect().left+el.clientWidth/2?'L':'R'):el.id,true)}
  el.onlostpointercapture=e=>{if(ids[e.pointerId])input(ids[e.pointerId],false);delete ids[e.pointerId]}
 }
-function add(n){score+=n;if(score>high){high=score;try{localStorage.picnic=high}catch{}}}
+function add(n){score+=n*(festival>time?2:1);if(score>high){high=score;try{localStorage.picnic=high}catch{}}}
 const walls=[],pads=[[117,160],[253,160],[185,258],[76,343],[325,330],[185,76]],flips=[]
 function rail(...p){for(let i=2;i<p.length;i+=2)walls.push([...p.slice(i-2,i+2),6])}
 rail(18,501,18,119,29,79,56,46,99,23,310,23,355,42,383,77,402,122,402,654)
@@ -102,15 +104,20 @@ for(let s of [1,-1]){
  walls.push([x(67),430,x(112),526,7,true],[x(67),430,x(67),501,6],[x(67),501,x(112),526,6])
  flips.push({x:x(91),s,a:.42,k:s===1?'L':'R'})
 }
+function tryMultiball(){
+ if(stage!==1||lit.size!==2||balls.length!==1||!qualified)return
+ stage=2;lit.clear();say('MULTIBALL')
+ balls.push({x:60,y:70,vx:300,vy:0});add(6000)
+}
 function hit(b,i){
  if(tilt)return
  combo=time-lastHit<1.6?Math.min(5,combo+1):1;lastHit=time
  let n=(i<3?500:i<5?800:1200)*combo
  if(stage===0&&i<3||stage===1&&i>=3&&i<5)lit.add(i)
  if(stage===0&&lit.size===3){stage++;lit.clear();say(t('Vise les étoiles','Aim for stars'));n+=3000}
- else if(stage===1&&lit.size===2&&balls.length===1){stage++;lit.clear();say('MULTIBALL');balls.push({x:60,y:70,vx:300,vy:0});n+=6000}
+ else if(stage===1)tryMultiball()
  else if(stage===2&&i===5){stage=3;say('JACKPOT +25000');n+=25000}
- add(n);beep(360+i*90+combo*40);fx.push([b.x,b.y,n,time])
+ add(n);if(n>=25000)festival=time+15;beep(360+i*90+combo*40);fx.push([b.x,b.y,n,time])
 }
 function collide(b,x,y,X,Y,r,kick=0,w=0){
  let u=X-x,v=Y-y,h=Math.max(0,Math.min(1,((b.x-x)*u+(b.y-y)*v)/(u*u+v*v||1)))
@@ -129,21 +136,57 @@ function rampPoint(q){
  return [104*u**3+3*120*q*u*u+3*34*q*q*u+43*q**3,
  316*u**3+3*137*q*u*u+3*179*q*q*u+392*q**3]
 }
+function pathPoint(track,q){
+ if(track==='rail')return rampPoint(q)
+ let u=1-q
+ if(track==='bridge')return [218*u**3+3*250*u*u*q+3*303*u*q*q+327*q**3,
+ 316*u**3+3*129*u*u*q+3*116*u*q*q+394*q**3]
+ // Two quarter turns around the top arch
+ let a=q*Math.PI
+ return [191+151*Math.cos(a),228+40*u**4-180*Math.sin(a)]
+}
 function mechanism(b){
  if(b.track){
-  let ramp=b.track==='rail',q=Math.min(1,(time-b.entered)/(ramp?1.05:.65))
-  if(ramp)[b.x,b.y]=rampPoint(q)
+  let track=b.track,travel=track!=='scoop'
+  let q=Math.min(1,(time-b.entered)/({rail:1.05,bridge:1.28,orbit:.86,scoop:.65}[track]))
+  if(travel)[b.x,b.y]=pathPoint(track,q)
   if(q>=1){
    b.track=null
-   if(ramp){
-    b.vx=0;b.vy=220
-    if(!tilt){add(2000);rampUntil=time+8;beep(790);say(t('Vise le trou !','Shoot the scoop!'))}
+   if(travel){
+    b.vx=0;b.vy=track==='orbit'?430:220
+    if(!tilt){
+     let orbit=track==='orbit'
+     add(orbit?3500:track==='bridge'?3000:2000)
+     if(!orbit)rampUntil=time+8
+     beep(790);say(orbit?'ORBIT +3500':t('Vise le trou !','Shoot the scoop!'))
+     if(b.aimed&&!qualified&&stage<2){
+      qualified=true
+      tryMultiball()
+     }
+    }
+    b.aimed=false
    }else{b.x=256;b.y=340;b.vx=-156;b.vy=275;beep(310)}
   }
   return true
  }
- if(tilt||b.vy>=0)return false
- if(Math.abs(b.x-104)<18&&b.y<=316&&b.y-b.vy*dt>316){
+ if(tilt)return false
+ if(Math.abs(b.x-132)<15&&(b.y-222)*(b.y-b.vy*dt-222)<=0&&Math.abs(b.vy)>60){
+  spinEnd=time+1;add(600);beep(680);b.vy*=.93
+ }
+ for(let i=0;i<3;i++){
+  let x=161+i*24
+  if(!(drops&(1<<i))&&collide(b,x-8,199,x+8,199,4)){
+   drops|=1<<i;add(1000);beep(520+i*90)
+   if(drops===7){add(5000);say('+5000');rearm=time+4}
+  }
+ }
+ if(b.vy>=0)return false
+ if(b.x>323&&b.y<=268&&b.y-b.vy*dt>268&&b.vy< -435){
+  b.track='orbit';beep(580)
+ }else if(Math.abs(b.x-218)<17&&b.y<=316&&b.y-b.vy*dt>316){
+  if(b.vy> -470){b.vy=170;beep(155);return true}
+  b.track='bridge';beep(725)
+ }else if(Math.abs(b.x-104)<18&&b.y<=316&&b.y-b.vy*dt>316){
   if(b.vy> -360){b.vy=160;beep(150);return true}
   b.track='rail';beep(610)
  }else if(Math.hypot(b.x-266,b.y-315)<15){
@@ -156,6 +199,7 @@ function mechanism(b){
  return true
 }
 function step(){
+ if(drops===7&&time>rearm&&balls.every(b=>Math.abs(b.y-199)>16))drops=0
  time+=dt;heat=Math.max(0,heat-dt*.42)
  if(keys.D&&!balls.length)charge=Math.min(1,charge+dt)
  for(let f of flips){
@@ -174,7 +218,7 @@ function step(){
  if(b.lane||mechanism(b))continue
  if(b.x>349&&b.y>123){b.x=349;b.vx=-Math.abs(b.vx)}
  for(let l of walls)if(collide(b,...l.slice(0,5),l[5]?245:0)&&l[5]&&!tilt){add(150);beep(285)}
- for(let f of flips)collide(b,...f.line)
+ for(let f of flips)if(collide(b,...f.line)&&keys[f.k]&&!tilt)b.aimed=true
  pads.forEach(([x,y],i)=>{if(collide(b,x,y,x,y,i<3?30:19,240))hit(b,i)})
  let drag=Math.min(.9997,1330/Math.hypot(b.vx,b.vy));b.vx*=drag;b.vy*=drag
  }
@@ -190,7 +234,7 @@ function step(){
  }}
  if(balls.length){
  balls=balls.filter(b=>b.y<710)
- if(balls.length<2&&stage>=2){stage=0;lit.clear();until=0}
+ if(balls.length<2&&stage>=2){stage=0;qualified=false;lit.clear();until=0}
  if(!balls.length)rampUntil=0
  if(!balls.length){
  if(time<save){balls.push({x:385,y:583,vx:0,vy:-1300,lane:true});say(t('Bille sauvée','Ball saved'));save=0}
@@ -225,46 +269,86 @@ function face(x,y,fox){
  oval(0,4,4,3,ink);line(-4,10,0,8,2,ink);line(4,10,0,8,2,ink)
  c.restore()
 }
+function lamp(x,y,r,color){
+ c.save();c.shadowColor=color;c.shadowBlur=14
+ oval(x,y,r,r,color,1);oval(x-r*.2,y-r*.3,r*.35,r*.23,'#ffffffaa');c.restore()
+}
 function draw(){
  c.fillStyle=ink;c.fillRect(0,0,420,700)
- c.fillStyle='#ff91a0';c.beginPath();c.roundRect(5,5,410,690,22);c.fill()
+ c.fillStyle='#59456d';c.beginPath();c.roundRect(5,5,410,690,22);c.fill()
  let bg=c.createLinearGradient(0,20,0,640)
- bg.addColorStop(0,'#83decd');bg.addColorStop(.52,'#fff2bc');bg.addColorStop(1,'#ffb8a4')
+ bg.addColorStop(0,'#151436');bg.addColorStop(.52,'#126272');bg.addColorStop(1,'#341744')
  c.fillStyle=bg;c.beginPath();c.roundRect(18,23,384,653,[90,90,16,16]);c.fill()
- for(let i=0;i<66;i++){
- let x=30+i*97%320,y=45+i*137%575
- if(i%5)oval(x,y,2,2,'#fff9dfaa')
- else{for(let a=0;a<6;a++)oval(x+6*Math.cos(a*1.047),y+6*Math.sin(a*1.047),4,4,cream);oval(x,y,4,4,gold)}
+ // Moonlit canopy, distant firs and illuminated sling plastics
+ oval(185,84,48,48,'#ffd89155')
+ oval(185,84,41,41,'#ffe297')
+ for(let i=0;i<95;i++)oval(32+i*97%315,43+i*137%510,i%2+.65,i%2+.65,'#fbefac95')
+ for(let i=0;i<19;i++){
+  let x=25+i*18,y=85+i*33%70
+  for(let j=0;j<4;j++){
+   c.fillStyle=i%2?'#203354':'#153049';c.beginPath()
+   c.moveTo(x,y+j*17);c.lineTo(x-12-j*3,y+j*17+33);c.lineTo(x+12+j*3,y+j*17+33);c.fill()
+  }
  }
- for(let s of [1]){
- let x=185+s*104
- line(x,252,x-s*28,301,39,'#ffffff80')
- for(let j=0;j<2;j++)label('⌃',x-s*j*12,269+j*20,24,'#339982')
+ for(let s of [-1,1]){
+  let xx=x=>185+s*(x-185)
+  for(let i=0;i<8;i++){
+   oval(xx(42+i*5),399-i*6,7,17,i%2?'#39aa92':'#168881',1,s*(i%2?.83:-.54))
+   oval(xx(47+i*6),408-i*6,4,4,red,1)
+  }
+  for(let j=0;j<3;j++){
+   let x=xx(120+j*10),y=536+j*6
+   label('◆',x,y,13,j<=combo?gold:'#84688b')
+  }
+  c.beginPath();c.moveTo(xx(67),430);c.lineTo(xx(112),526);c.lineTo(xx(67),501);c.fillStyle='#bc3366';c.fill()
+  for(let i=0;i<3;i++)lamp(xx(78+i*6),478+13*i,4,gold)
+  for(let i=0;i<4;i++)label('⌄',xx(42),451+18*i,17,mint)
+  for(let i=0;i<14;i++)lamp(xx(8),64+i*43,2,i%2?red:gold)
  }
+ for(let j=0;j<3;j++)oval(185,391,100-j*3,63-j*3,['#281941','#e9af62','#287781'][j])
  oval(185,418,89,29,'#ea866f')
  oval(185,412,91,28,cream,3)
  face(141,378,false);face(229,378,true)
  label('Berry Picnic',185,425,22,'#cd3757')
  for(let i=0;i<3;i++){oval(149+i*36,470,14,14,i<=stage?gold:cream,2);label(['♥','★','♛'][i],149+i*36,476,16,i<=stage?red:ink)}
- label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',185,523,27)
+ for(let s of [-1,1]){
+  let x=185+s*57
+  lamp(x,473,8,qualified?mint:gold);label(qualified?'✓':'↑',x,478,13,ink)
+ }
+ label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',185,523,27,gold)
  for(let [x,y,X,Y,r,k] of walls)bar(x,y,X,Y,r,k?red:mint)
- // Wireform return and basket
- for(let [width,color] of [[30,'#542d4199'],[26,'#fff6b8bf'],[20,'#48b9a2bb']]){
-  c.beginPath()
-  for(let i=0;i<=50;i++)c.lineTo(...rampPoint(i/50))
-  c.lineWidth=width;c.strokeStyle=color;c.stroke()
+ for(let i=0;i<3;i++){
+  let x=161+i*24
+  bar(x-6,199,x+6,199,7,drops&(1<<i)?'#473751':gold)
+  if(!(drops&(1<<i)))label('JAM'[i],x,203,11)
  }
- for(let q of [.1,.2,.3,.4,.5,.6,.7,.8,.9]){
-  let [x,y]=rampPoint(q);oval(x,y,3,3,cream)
+ bar(118,222,146,222,2,cream)
+ oval(132,222,11,2+8*Math.abs(Math.cos(Math.max(0,spinEnd-time)*23)),red,1)
+ label('✦',132,226,11,cream)
+ for(let track of ['orbit','rail','bridge']){
+  let color=track==='rail'?mint:track==='bridge'?'#ff88c4':gold
+  for(let [width,shade] of [[27,'#0e071faa'],[23,'#faf4e9'],[20,'#637895'],[16,'#182746'],[13,color+'77']]){
+   c.beginPath()
+   for(let i=0;i<=50;i++)c.lineTo(...pathPoint(track,i/50))
+   c.lineWidth=width;c.strokeStyle=shade;c.stroke()
+  }
+  for(let j=1;j<24;j++){
+   let [x,y]=pathPoint(track,j/24)
+   oval(x,y,2,2,cream)
+  }
+  let [x,y]=pathPoint(track,0)
+  bar(x-14,y,x+14,y,3,color)
+  lamp(x,y-16,9,qualified?color:gold)
+  label('↑',x,y-11,15,ink)
  }
- bar(88,317,120,317,4,gold);label('↑',104,306,22,ink)
  oval(266,315,23,21,time<rampUntil?gold:cream,3)
  oval(266,315,17,15,ink)
+ if(time<rampUntil)lamp(266,315,14,red)
  label(time<rampUntil?Math.ceil(rampUntil-time):'↓',266,321,16,gold)
  for(let f of flips)if(f.line){bar(...f.line.slice(0,5),cream);line(...f.line.slice(0,4),8,red);oval(f.x,576,6,6,gold,2)}
  pads.forEach(([x,y],i)=>{
  let r=i<3?30:19,active=(i<3?0:i<5?1:2)===stage&&!lit.has(i)
- if(active)oval(x,y,r+7+2*Math.sin(time*5),r+7+2*Math.sin(time*5),'#fffac9')
+ if(active)lamp(x,y,r+6+2*Math.sin(time*5),gold)
  oval(x,y+5,r+1,r+1,ink);oval(x,y,r,r,lit.has(i)?mint:i<3?'#ff8b99':gold,3)
  oval(x,y,r-5,r-5,cream)
  if(i<3){
@@ -283,14 +367,14 @@ function draw(){
  if(b.track==='scoop'){oval(b.x,b.y,6,6,'#ab9baa');continue}
  let x=b.x,y=b.y,g=c.createRadialGradient(x-4,y-5,1,x,y,10)
  ;['white','#c4faff','#536188','#252337','#bdf9ff'].forEach((v,i)=>g.addColorStop(i/4,v))
- oval(x,y+4,11,10,'#4e283969');oval(x,y,10,10,g,2)
+ oval(x,y,12,12,cream);oval(x,y+4,11,10,'#4e283969');oval(x,y,10,10,g,2)
  }
- fx=fx.filter(([x,y,n,start])=>{let age=time-start;label('+'+n,x,y-14-age*50,16);return age<.6})
+ fx=fx.filter(([x,y,n,start])=>{let age=time-start;label('+'+n,x,y-14-age*50,16,cream);return age<.6})
  line(43,653,330,653,49,ink)
- label(tilt?'TILT':time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥','MULTIBALL ✓'][stage],186,660,18,cream)
+ label(tilt?'TILT':festival>time?'FESTIVAL ×2 · '+Math.ceil(festival-time):time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥','MULTIBALL ✓'][stage],186,660,18,cream)
  points.textContent=String(score).padStart(8,'0')
  best.textContent=t('Record ','Best ')+high+'  ·  '+t('Bille ','Ball ')+Math.min(3,life)+'/3'
- goal.textContent=['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000',t('Jackpot gagné','Jackpot won')][stage]
+ goal.textContent=stage===1&&lit.size===2?t('↑ Rampe ou orbite','↑ Ramp or orbit'):['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000',t('Jackpot gagné','Jackpot won')][stage]
  tips.innerHTML=t('← → Batteurs · ↓ Lancer<br>Espace · Secouer<br>Échap · Pause','← → Flippers · ↓ Launch<br>Space · Nudge<br>Esc · Pause')
  D.textContent='↓ '+t('Lancer','Launch')
  for(let el of [L,R,D,N])el.classList.toggle('on',!!keys[el.id])

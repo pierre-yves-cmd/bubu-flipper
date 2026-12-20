@@ -18,3 +18,8 @@ Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), pui
 Enchaîne la rampe de gauche et le trou de droite en huit secondes. Le multibille reste à deux billes jusqu’à la première perte.
 
 [Prompt initial](prompts/v1-original.txt) · [Prompt pour les prochaines tables](prompts/v2.md) · [Tests](docs/PLAYTEST_REPORT.md)
+
+## V3 · Night Picnic
+[Analyse et prompt V3](prompts/v3.md) · [Capture mobile](docs/mobile.png)
+
+Vise la rampe verte, le pont rose ou la grande orbite dorée avec un batteur. Ce tir peut précéder ou suivre la collecte des trois fraises et des deux étoiles. Le cœur déclenche désormais 15 secondes de score double après le jackpot. La banque JAM et le spinner offrent des tirs bonus.
