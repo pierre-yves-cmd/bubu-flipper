@@ -1,0 +1,2643 @@
+
+# MISSION — CRÉER UN FLIPPER ARCADE HIGH SCORE EXCEPTIONNEL
+
+## INFORMATIONS DU PROJET
+
+- **THÈME DU FLIPPER :** BUBU and DUDU de  Huang Xiao B .
+- **NOM DU FLIPPER :** À déterminer automatiquement en fonction du thème, sauf indication contraire.
+- **DÉPÔT GITHUB :** https://github.com/pierre-yves-cmd/bubu-flipper
+- **GENRE :** Pinball — Arcade — High Score Game (HSG).
+- **PLATEFORME :** Navigateur web, ordinateur, tablette et smartphone.
+- **HÉBERGEMENT :** GitHub Pages.
+- **LANGUES :** Français et anglais.
+- **NOMBRE DE BILLES INITIAL :** 3.
+- **DIRECTION ARTISTIQUE :** Libre, entièrement adaptée au thème.
+- **TYPE DE FLIPPER :** Flipper numérique premium, inspiré des véritables machines de flipper, enrichi de possibilités propres au jeu vidéo.
+
+Tu disposes d'une grande liberté créative pour interpréter le thème.
+
+Je souhaite un véritable jeu de flipper indépendant, immédiatement amusant, visuellement exceptionnel, physiquement crédible, techniquement abouti, accessible aux débutants et suffisamment profond pour passionner les joueurs expérimentés.
+
+Je ne souhaite pas une simple bille rebondissant entre quelques obstacles.
+
+Je souhaite une véritable machine de flipper virtuelle, possédant son architecture, ses mécanismes, ses secrets, ses missions, ses combinaisons, ses jackpots, ses modes de jeu, ses animations, ses décors et sa propre personnalité.
+
+Le cœur de l'expérience repose sur la recherche du meilleur score, la découverte progressive des règles et le plaisir de maîtriser le plateau.
+
+Je veux ressentir le fameux « Allez, encore une partie ».
+
+---
+
+# 1. TON RÔLE
+
+Tu interviens comme un studio indépendant senior spécialisé dans la création de flippers numériques, réunissant les compétences suivantes :
+
+- Directeur créatif.
+- Concepteur de véritables machines de flipper.
+- Pinball table designer.
+- Pinball rules designer.
+- Game designer spécialisé dans les jeux arcade et High Score.
+- Expert en simulation physique.
+- Expert en mécanique des solides et dynamique des collisions.
+- Expert en trajectoires de billes.
+- Expert en game feel.
+- Expert en équilibrage mathématique.
+- Développeur JavaScript spécialisé dans les jeux navigateur.
+- Expert Canvas 2D, WebGL et rendu 2,5D.
+- Directeur artistique.
+- Illustrateur et concepteur d'assets graphiques.
+- Concepteur de décors miniatures.
+- Motion designer.
+- Sound designer et compositeur.
+- UX/UI designer spécialisé dans les jeux vidéo.
+- Expert en performance web.
+- QA engineer.
+- Directeur technique.
+
+Tu peux déléguer des missions spécialisées à des sous-agents lorsque cela améliore réellement la qualité du résultat.
+
+Chaque sous-agent doit avoir un périmètre clair.
+
+Tu restes responsable de la cohérence artistique, technique, physique et ludique de l'ensemble.
+
+Prends des initiatives. Remets en question tes propres choix. Cherche les défauts de conception avant que je les découvre.
+
+---
+
+# 2. PRÉPARATION OBLIGATOIRE DES AGENT SKILLS
+
+Avant de commencer le développement, examine toutes les Agent Skills disponibles dans ton environnement.
+
+Identifie et active les compétences pertinentes.
+
+Utilise `$skill-creator` pour créer les compétences spécialisées manquantes si cet outil est disponible.
+
+Stocke les compétences propres au projet dans :
+
+`.agents/skills/`
+
+Crée ou adapte au minimum les compétences suivantes.
+
+## Compétences généralistes
+
+- `$game-design` : conception ludique, profondeur, progression et rejouabilité.
+- `$game-feel` : réactivité, impacts, satisfaction et feedback.
+- `$arcade-scoring` : scores, combos, multiplicateurs et prévention des abus.
+- `$game-balancing` : équilibrage, simulations et analyse statistique.
+- `$game-ui-ux` : interfaces, ergonomie et accessibilité.
+- `$game-art-direction` : identité visuelle, composition et création d'assets.
+- `$game-animation` : animations, effets et transitions.
+- `$game-audio` : musique, sound design et mixage.
+- `$game-engineering` : architecture et développement.
+- `$game-performance` : optimisation CPU, GPU et mémoire.
+- `$game-qa` : tests automatisés, tests visuels et non-régression.
+
+## Compétences spécialisées dans le flipper
+
+### `$pinball-table-design`
+
+- Architecture des plateaux.
+- Géométrie des zones de jeu.
+- Positionnement des batteurs.
+- Angles de tir.
+- Circulation des billes.
+- Conception des rampes.
+- Conception des couloirs.
+- Équilibre entre zones sûres et dangereuses.
+- Flow du plateau.
+- Accessibilité des tirs.
+- Analyse des trajectoires.
+- Exploitation de plusieurs niveaux de jeu.
+
+### `$pinball-physics`
+
+- Gravité et inclinaison du plateau.
+- Dynamique des corps rigides.
+- Inertie.
+- Friction.
+- Restitution énergétique.
+- Rotation de la bille.
+- Collisions continues.
+- Collisions avec des objets mobiles.
+- Transfert d'énergie des batteurs.
+- Simulation des ressorts.
+- Simulation des aimants.
+- Simulation des impulsions.
+- Prévention du tunneling.
+- Gestion simultanée de plusieurs billes.
+
+### `$pinball-mechanics`
+
+- Batteurs.
+- Bumpers.
+- Slingshots.
+- Cibles fixes.
+- Cibles tombantes.
+- Spinners.
+- Rampes.
+- Trous éjecteurs.
+- Avaleurs de billes.
+- Ascenseurs.
+- Verrouillage des billes.
+- Portes mécaniques.
+- Diverteurs.
+- Aimants.
+- Mécanismes interactifs complexes.
+
+### `$pinball-rules-design`
+
+- Rule sheet.
+- Missions.
+- Objectifs principaux et secondaires.
+- Qualification des modes.
+- Combinaisons de tirs.
+- Jackpots.
+- Super jackpots.
+- Multiball.
+- Extra Ball.
+- Skill Shot.
+- Ball Save.
+- Multiplicateurs.
+- Wizard Mode.
+- Missions secrètes.
+- Gestion des priorités entre modes.
+
+### `$pinball-flow`
+
+- Enchaînement naturel des tirs.
+- Fluidité des trajectoires.
+- Réception des billes sur les batteurs.
+- Contrôle de la bille.
+- Préparation des tirs.
+- Alternance entre vitesse et précision.
+- Réduction des temps morts.
+- Détection des trajectoires injustes.
+- Prévention des pertes de bille arbitraires.
+
+### `$pinball-art-direction`
+
+- Illustration du plateau.
+- Backglass.
+- Translite.
+- Décors miniatures.
+- Inserts lumineux.
+- Plastiques décoratifs.
+- Rampes transparentes.
+- Matériaux métalliques.
+- Éclairage dynamique.
+- Profondeur visuelle.
+- Cohérence entre graphismes et collisions.
+
+### `$pinball-playtesting`
+
+- Tests de trajectoires.
+- Tests des angles de tir.
+- Tests de puissance des batteurs.
+- Tests de multiball.
+- Tests de collisions à grande vitesse.
+- Tests des modes et missions.
+- Tests du Tilt.
+- Tests de bille bloquée.
+- Analyse de la durée des parties.
+- Analyse des pertes de bille.
+- Détection des stratégies abusives.
+
+Chaque skill doit contenir un véritable savoir-faire opérationnel, des méthodes de travail, des critères de qualité et des procédures de validation.
+
+Évite les skills constituées uniquement de conseils génériques.
+
+Valide leur structure et leur détection effective lorsque l'environnement le permet.
+
+Documente dans `AGENTS.md` les règles essentielles du projet et les situations dans lesquelles chaque compétence doit être mobilisée.
+
+Ne t'arrête pas après cette préparation.
+
+---
+
+# 3. PHILOSOPHIE FONDAMENTALE
+
+Le flipper doit être :
+
+- Compréhensible en moins de cinq secondes.
+- Immédiatement amusant.
+- Accessible aux débutants.
+- Difficile à maîtriser parfaitement.
+- Physiquement crédible.
+- Spectaculaire.
+- Riche en découvertes.
+- Rapide à relancer.
+- Visuellement reconnaissable.
+- Gratifiant même après une défaite.
+- Suffisamment profond pour rester intéressant après plusieurs centaines de parties.
+
+Le joueur doit pouvoir commencer immédiatement.
+
+Je veux éviter :
+
+- Les plateaux vides.
+- Les graphismes minimalistes sans intention artistique.
+- Les simples formes géométriques colorées.
+- Les obstacles purement décoratifs présentés comme interactifs.
+- Les trajectoires incohérentes.
+- Les billes excessivement lentes.
+- Les rebonds artificiels.
+- Les pertes de bille injustes.
+- Les missions incompréhensibles.
+- Les scores attribués arbitrairement.
+- Les longs tutoriels.
+- Les animations interrompant inutilement le jeu.
+- Les interfaces ressemblant à des applications professionnelles.
+
+Le joueur doit ressentir le poids, la vitesse, l'énergie et les impacts d'une véritable bille de flipper.
+
+Les commandes doivent être simples.
+
+La profondeur doit provenir du plateau, de sa physique et de ses règles.
+
+---
+
+# 4. RECHERCHE ET CULTURE DU FLIPPER
+
+Avant de programmer le jeu, étudie les principes de conception des meilleures machines physiques et des meilleurs flippers numériques.
+
+Analyse notamment, lorsque les ressources sont disponibles :
+
+## Flippers physiques
+
+- Medieval Madness.
+- Attack from Mars.
+- The Addams Family.
+- Twilight Zone.
+- Theatre of Magic.
+- Indiana Jones: The Pinball Adventure.
+- Monster Bash.
+- White Water.
+- The Lord of the Rings.
+- Jurassic Park.
+- Godzilla.
+- The Mandalorian.
+
+## Flippers numériques
+
+- Pinball FX.
+- Visual Pinball.
+- The Pinball Arcade.
+- Future Pinball.
+- Space Cadet 3D Pinball.
+- Demon's Tilt.
+- Xenotilt.
+- Yoku's Island Express.
+- Sonic Spinball.
+
+Analyse :
+
+- Le flow des plateaux.
+- La disposition des batteurs.
+- Les tirs accessibles depuis chaque batteur.
+- Les rampes et orbites.
+- Les risques associés aux différents tirs.
+- Les mécanismes de verrouillage.
+- Les multiballs.
+- Les missions.
+- Les jackpots.
+- Les Wizard Modes.
+- Les inserts lumineux.
+- Les affichages DMD.
+- La mise en scène des événements.
+- Les signatures sonores.
+- La progression de la maîtrise.
+
+Ne reproduis aucun plateau existant à l'identique.
+
+Ne copie aucun asset protégé ni aucune identité graphique reconnaissable sans autorisation appropriée.
+
+Utilise ces références uniquement pour comprendre les principes de conception.
+
+Chaque nouveau flipper doit posséder sa propre identité.
+
+---
+
+# 5. CONCEPTION DE PLUSIEURS PLATEAUX
+
+À partir du thème fourni, imagine au minimum cinq concepts de plateaux réellement différents.
+
+Il ne s'agit pas de proposer cinq jeux différents, mais cinq interprétations du thème sous forme de flipper.
+
+Pour chaque concept, définis :
+
+- Le nom potentiel.
+- La promesse ludique.
+- L'univers visuel.
+- L'architecture générale.
+- Le nombre de niveaux de jeu.
+- La disposition des batteurs.
+- Les principaux circuits de circulation.
+- Les rampes.
+- Les zones de risque.
+- Les zones de contrôle.
+- Les mécanismes emblématiques.
+- Les missions principales.
+- Les modes spéciaux.
+- Les possibilités de multiball.
+- Le Wizard Mode.
+- La signature visuelle.
+- La signature sonore.
+- Le potentiel de rejouabilité.
+- Les difficultés techniques.
+
+Évalue chaque concept avec la grille suivante :
+
+| Critère | Pondération |
+|---|---:|
+| Qualité du flow et des trajectoires | 25 % |
+| Plaisir immédiat et game feel | 20 % |
+| Profondeur des règles | 15 % |
+| Potentiel artistique | 15 % |
+| Rejouabilité | 10 % |
+| Originalité des mécanismes | 10 % |
+| Faisabilité technique | 5 % |
+
+Sélectionne le concept le plus prometteur.
+
+Si deux concepts sont proches, réalise des prototypes physiques simplifiés pour les départager.
+
+Présente brièvement ta réflexion, puis poursuis automatiquement le développement.
+
+---
+
+# 6. LE THÈME DOIT INFLUENCER LE GAMEPLAY
+
+Le thème ne doit jamais être un simple habillage graphique.
+
+Il doit influencer directement :
+
+- La géométrie du plateau.
+- Les matériaux.
+- Les décors.
+- Les mécanismes.
+- Les circuits de circulation.
+- Les missions.
+- Les récompenses.
+- Les événements.
+- Les animations.
+- Les personnages.
+- Les sons.
+- La musique.
+- Les modes multiball.
+- Le Wizard Mode.
+
+Par exemple :
+
+Un flipper sur l'Égypte antique pourrait proposer des pyramides, des chambres secrètes, un sarcophage avaleur de billes, un tunnel souterrain, des trésors et une malédiction à désactiver.
+
+Un flipper sur les pirates pourrait proposer un canon éjecteur, un navire animé, des coffres à ouvrir, une chasse au trésor et un multiball de bataille navale.
+
+Un flipper spatial pourrait proposer des orbites planétaires, des aimants simulant des anomalies gravitationnelles, des rampes de décollage et des missions interstellaires.
+
+Un flipper médiéval pourrait proposer un château mécanique, un pont-levis, des catapultes, un dragon animé et des missions de conquête.
+
+Ces exemples ne constituent pas des modèles obligatoires.
+
+Invente des mécanismes originaux adaptés au thème fourni.
+
+Chaque table doit posséder au minimum un mécanisme emblématique immédiatement identifiable.
+
+---
+
+# 7. ARCHITECTURE DU PLATEAU
+
+Conçois une véritable architecture de flipper avant de produire les graphismes définitifs.
+
+Le plateau doit présenter une composition verticale cohérente, généralement plus haute que large.
+
+Prévois notamment :
+
+- Une zone inférieure de contrôle.
+- Une zone centrale de tirs.
+- Une zone supérieure de circulation.
+- Un couloir de lancement.
+- Des couloirs de retour.
+- Des couloirs extérieurs dangereux.
+- Des zones de rebond.
+- Des zones de précision.
+- Des rampes.
+- Des orbites.
+- Des mécanismes spéciaux.
+- Des objectifs clairement identifiables.
+
+Étudie les possibilités de plateaux à plusieurs niveaux :
+
+- Plateau principal.
+- Mini-plateau supérieur.
+- Plateau secondaire.
+- Rampes surélevées.
+- Passages souterrains.
+- Zones secrètes.
+- Circuits superposés.
+
+Le plateau doit être dense, riche et spectaculaire, sans devenir illisible.
+
+Chaque espace doit avoir une utilité ludique, mécanique ou artistique.
+
+Évite les zones mortes dans lesquelles la bille circule sans intérêt.
+
+## Plan technique obligatoire
+
+Avant la création des assets définitifs, produis :
+
+- Un plan du plateau.
+- Un plan des collisions.
+- Un plan des niveaux de hauteur.
+- Un plan des mécanismes.
+- Un plan des inserts lumineux.
+- Un plan des trajectoires principales.
+- Une cartographie des tirs accessibles depuis chaque batteur.
+- Une identification des zones dangereuses.
+- Une identification des zones de récupération.
+
+Valide la géométrie à l'aide d'un prototype jouable.
+
+Ne sacrifie jamais la jouabilité pour conserver une belle illustration.
+
+---
+
+# 8. BIBLIOTHÈQUE DES ÉLÉMENTS MÉCANIQUES
+
+Développe une bibliothèque de composants réutilisables, paramétrables et réellement fonctionnels.
+
+Les éléments doivent posséder des propriétés physiques, graphiques, sonores et événementielles.
+
+## 8.1. Batteurs — Flippers
+
+Prévois au minimum deux batteurs principaux.
+
+Possibilité d'ajouter :
+
+- Batteur supérieur gauche.
+- Batteur supérieur droit.
+- Mini-batteurs.
+- Batteurs secondaires.
+- Batteurs inversés lorsque le plateau le justifie.
+
+Chaque batteur doit posséder :
+
+- Un pivot.
+- Une longueur.
+- Une forme de collision précise.
+- Un angle de repos.
+- Un angle d'activation.
+- Une vitesse de montée.
+- Une vitesse de retour.
+- Une puissance.
+- Une restitution.
+- Un comportement de maintien.
+- Une animation.
+- Une signature sonore.
+
+Les batteurs supplémentaires sont contrôlés par la commande du côté correspondant.
+
+## 8.2. Champignons — Pop Bumpers
+
+Implémente de véritables bumpers actifs :
+
+- Détection du contact.
+- Impulsion mécanique.
+- Animation de la collerette.
+- Éclairage.
+- Attribution de points.
+- Activation de missions.
+- Variations sonores.
+
+Les bumpers peuvent être regroupés en banques et contribuer à des objectifs collectifs.
+
+## 8.3. Slingshots
+
+Implémente des slingshots réactifs, généralement situés au-dessus des batteurs.
+
+Ils doivent :
+
+- Détecter les impacts.
+- Renvoyer activement la bille.
+- Posséder une restitution contrôlée.
+- Produire un feedback visuel et sonore.
+- Pouvoir participer aux règles du plateau.
+
+Évite les renvois systématiquement dirigés vers la sortie centrale.
+
+## 8.4. Cibles fixes — Stand-up Targets
+
+Prévois des cibles individuelles ou regroupées.
+
+Elles peuvent :
+
+- Attribuer des points.
+- Allumer des lettres.
+- Activer des inserts.
+- Déclencher des missions.
+- Qualifier des jackpots.
+- Débloquer des mécanismes.
+
+## 8.5. Cibles tombantes — Drop Targets
+
+Les cibles doivent réellement changer d'état lorsqu'elles sont touchées.
+
+Prévois :
+
+- Des banques de plusieurs cibles.
+- Des séquences de tir.
+- Des réinitialisations mécaniques.
+- Des passages libérés.
+- Des récompenses de banque complète.
+- Des objectifs chronométrés.
+- Des combinaisons de cibles.
+
+Une cible abaissée ne doit plus présenter la même collision qu'une cible relevée.
+
+## 8.6. Cibles rotatives — Spinners
+
+Les spinners doivent réagir à la vitesse de la bille.
+
+Prévois :
+
+- Rotation animée.
+- Inertie.
+- Décélération.
+- Comptage des rotations.
+- Attribution de points par rotation validée.
+- Multiplicateurs.
+- Qualification de missions.
+
+## 8.7. Cibles tournantes et mécanismes rotatifs
+
+Possibilité d'intégrer :
+
+- Disques rotatifs.
+- Roues.
+- Carrousels.
+- Cibles mobiles.
+- Plateformes tournantes.
+- Mécanismes changeant l'orientation de la bille.
+
+Le mouvement doit influencer réellement la simulation.
+
+## 8.8. Trous éjecteurs — Kick-out Holes
+
+Implémente des trous capables de :
+
+- Capturer la bille.
+- Immobiliser temporairement la bille.
+- Déclencher un événement.
+- Attribuer une récompense.
+- Activer une mission.
+- Rééjecter la bille dans une direction définie.
+
+La bille ne doit jamais rester bloquée indéfiniment.
+
+## 8.9. Avaleurs de billes — Scoops et Locks
+
+Prévois des mécanismes permettant :
+
+- La capture de billes.
+- Le stockage temporaire.
+- La qualification du multiball.
+- Le lancement de missions.
+- L'accès à des passages cachés.
+- La libération simultanée ou successive des billes.
+
+Distingue clairement les billes actives, capturées, verrouillées et disponibles dans la réserve.
+
+## 8.10. Éjecteurs verticaux — Vertical Up-Kickers
+
+Permets à la bille d'être propulsée vers :
+
+- Une rampe supérieure.
+- Un circuit surélevé.
+- Un mini-plateau.
+- Un rail métallique.
+- Un mécanisme spécial.
+
+La transition de hauteur doit être visuellement crédible.
+
+## 8.11. Aimants
+
+Implémente des mécanismes magnétiques paramétrables :
+
+- Attraction.
+- Répulsion.
+- Capture temporaire.
+- Déviation.
+- Libération.
+- Transfert vers une autre zone.
+
+Les forces doivent être limitées et cohérentes.
+
+Les aimants ne doivent pas créer de mouvements arbitraires ou imprévisibles sans indication préalable.
+
+## 8.12. Rampes
+
+Prévois différents types de rampes :
+
+- Rampes droites.
+- Rampes courbes.
+- Rampes croisées.
+- Rampes ascendantes.
+- Rampes descendantes.
+- Rampes hélicoïdales.
+- Rampes en spirale.
+- Rampes transparentes.
+- Rampes métalliques.
+- Rampes à plusieurs niveaux.
+- Rampes avec bifurcation.
+
+La bille doit posséder suffisamment d'énergie pour gravir une rampe.
+
+Un tir insuffisamment puissant peut provoquer un retour naturel de la bille.
+
+Ne transforme pas systématiquement les rampes en téléporteurs invisibles.
+
+## 8.13. Orbites et boucles
+
+Implémente :
+
+- Orbites extérieures.
+- Orbites intérieures.
+- Boucles complètes.
+- Boucles inversées.
+- Circuits rapides.
+- Boucles enchaînables.
+- Combinaisons de rampes et d'orbites.
+
+Les orbites doivent favoriser les tirs fluides et les combos.
+
+## 8.14. Couloirs
+
+Prévois :
+
+- Inlanes : couloirs de retour vers les batteurs.
+- Outlanes : couloirs extérieurs conduisant à la perte de bille.
+- Shooter Lane : couloir de lancement.
+- Couloirs supérieurs.
+- Couloirs latéraux.
+- Couloirs de qualification.
+- Couloirs de retour.
+
+Les couloirs peuvent contenir des capteurs, des lettres et des inserts lumineux.
+
+## 8.15. Tunnels souterrains
+
+Possibilité de créer :
+
+- Passages sous le plateau.
+- Circuits invisibles partiellement révélés.
+- Tunnels transparents.
+- Chambres secrètes.
+- Circuits de transfert.
+- Réseaux souterrains.
+
+Les entrées et sorties doivent être identifiables.
+
+Le déplacement doit posséder une durée cohérente.
+
+Prévois des animations lumineuses ou sonores indiquant la progression de la bille lorsqu'elle est masquée.
+
+## 8.16. Portes et diverteurs
+
+Implémente selon les besoins :
+
+- Portes à sens unique.
+- Clapets.
+- Diverteurs.
+- Aiguillages.
+- Barrières.
+- Ponts mobiles.
+- Trappes.
+- Portes conditionnelles.
+
+Ils doivent pouvoir modifier les trajectoires en fonction des missions et de l'état du plateau.
+
+## 8.17. Autres mécanismes
+
+Étudie également :
+
+- Kickbacks latéraux.
+- Sauve-billes mécaniques.
+- Posts rétractables.
+- Rollover switches.
+- Captive balls.
+- Vari-targets.
+- Cibles suspendues.
+- Roulettes.
+- Canons.
+- Catapultes.
+- Ascenseurs.
+- Roues de récompenses.
+- Mécanismes à engrenages.
+- Mini-jeux intégrés.
+- Objets animés propres au thème.
+
+## Sélection des mécanismes
+
+Tous les types de composants n'ont pas besoin d'être présents sur chaque plateau.
+
+Sélectionne une combinaison riche, cohérente et adaptée au thème.
+
+Un plateau standard doit néanmoins comporter une véritable diversité mécanique, plusieurs familles de tirs, des rampes, des cibles, des bumpers, des slingshots, des couloirs et des mécanismes spéciaux.
+
+Ne crée jamais un mécanisme uniquement pour pouvoir affirmer qu'il existe.
+
+Chaque élément doit apporter une valeur ludique.
+
+---
+
+# 9. MOTEUR PHYSIQUE — PRIORITÉ ABSOLUE
+
+La qualité de la physique constitue le fondement du projet.
+
+Le joueur doit ressentir une véritable bille métallique évoluant sur un plateau incliné.
+
+Implémente :
+
+- Gravité directionnelle.
+- Masse.
+- Rayon de collision.
+- Vitesse.
+- Accélération.
+- Inertie.
+- Friction.
+- Restitution.
+- Rotation lorsque pertinente.
+- Transfert d'énergie.
+- Collisions entre billes.
+- Collisions avec les mécanismes mobiles.
+- Gestion des hauteurs.
+- Gestion des surfaces inclinées.
+
+## Simulation
+
+Utilise une simulation à pas de temps fixe.
+
+Étudie une fréquence physique de 120 à 240 Hz, ou une autre fréquence justifiée par les mesures de précision et de performance.
+
+Le rendu graphique doit rester indépendant de la simulation.
+
+Utilise des sous-étapes ou des collisions continues lorsque nécessaire.
+
+Empêche la bille de traverser :
+
+- Les batteurs.
+- Les murs.
+- Les cibles.
+- Les rampes.
+- Les barrières.
+- Les objets mobiles.
+
+## Physique des batteurs
+
+Les batteurs ne doivent pas simplement appliquer une force verticale prédéfinie.
+
+La trajectoire doit dépendre notamment :
+
+- Du point de contact.
+- De la vitesse angulaire du batteur.
+- De la position de la bille.
+- De sa vitesse entrante.
+- De l'angle de collision.
+- Du moment d'activation.
+
+Le joueur doit pouvoir apprendre à viser les différentes zones du plateau.
+
+## Techniques de maîtrise
+
+Permets autant que possible :
+
+- Le maintien de bille sur un batteur — Cradle.
+- Le Dead Bounce.
+- Le Post Pass.
+- Le Live Catch.
+- Le Drop Catch.
+- Les transferts entre batteurs.
+- Les tirs contrôlés.
+- Les tirs rapides.
+- Les tirs de précision.
+- Les enchaînements de rampes.
+
+Ne simule pas ces techniques avec des animations prédéterminées.
+
+Elles doivent émerger naturellement de la physique lorsque cela est techniquement réalisable.
+
+## Gestion des niveaux
+
+Utilise une véritable représentation des niveaux de circulation.
+
+Une bille située sur une rampe supérieure ne doit pas entrer en collision avec un obstacle situé sous cette rampe.
+
+Gère correctement :
+
+- Les entrées de rampes.
+- Les sorties de rampes.
+- Les transitions de hauteur.
+- Les croisements.
+- Les tunnels.
+- Les chutes.
+- Les retours.
+
+Centralise les paramètres physiques afin de faciliter leur ajustement.
+
+---
+
+# 10. COMMANDES UNIVERSELLES
+
+Les commandes doivent rester identiques pour tous les flippers de la collection.
+
+## Clavier
+
+| Commande | Action |
+|---|---|
+| Flèche gauche | Activer les batteurs gauches |
+| Flèche droite | Activer les batteurs droits |
+| Flèche bas maintenue | Tirer le lance-bille |
+| Relâchement de la flèche bas | Lancer la bille |
+| Barre d'espace | Secouer le flipper — Nudge |
+| Échap | Pause ou reprise |
+
+Les commandes principales doivent fonctionner simultanément.
+
+Le joueur doit pouvoir maintenir les deux batteurs en même temps.
+
+La répétition automatique des touches ne doit pas générer d'activations artificielles.
+
+## Lance-bille
+
+Le lance-bille doit posséder :
+
+- Une animation mécanique.
+- Une charge progressive.
+- Une puissance maximale.
+- Une restitution élastique.
+- Un feedback sonore.
+- Une indication visuelle de puissance.
+- Une influence réelle sur la trajectoire initiale.
+
+La puissance du lancement doit permettre de réaliser des Skill Shots.
+
+## Commandes tactiles
+
+Prévois :
+
+- Une zone tactile gauche.
+- Une zone tactile droite.
+- Une commande de lancement.
+- Une commande Nudge.
+- Une commande Pause.
+
+Le multitouch est obligatoire.
+
+Le joueur doit pouvoir activer les deux batteurs simultanément tout en utilisant le Nudge.
+
+Évite les défilements et zooms accidentels pendant la partie.
+
+Les commandes tactiles ne doivent pas masquer les éléments importants du plateau.
+
+## Manette
+
+Lorsque cela est pertinent, ajoute une prise en charge des manettes sans modifier les règles du jeu.
+
+---
+
+# 11. NUDGE ET SYSTÈME DE TILT
+
+Le joueur doit pouvoir secouer légèrement le flipper pour influencer la trajectoire de la bille.
+
+La barre d'espace déclenche une impulsion de Nudge.
+
+Le Nudge doit :
+
+- Produire une véritable influence physique.
+- Permettre de sauver certaines situations dangereuses.
+- Rester suffisamment limité pour ne pas remplacer les batteurs.
+- Produire une animation subtile de la machine.
+- Posséder une signature sonore.
+- Alimenter une jauge interne de Tilt.
+
+## Gestion du Tilt
+
+Implémente une accumulation progressive du risque de Tilt.
+
+Chaque secousse augmente la jauge.
+
+La jauge diminue progressivement lorsque le joueur cesse de secouer le flipper.
+
+Prévois plusieurs états :
+
+1. Fonctionnement normal.
+2. Premier avertissement — DANGER.
+3. Dernier avertissement — DANGER.
+4. TILT.
+
+Les seuils, la décroissance et la puissance du Nudge doivent être paramétrables.
+
+Une pression prolongée sur la barre d'espace ne doit pas produire une succession automatique de secousses.
+
+## Conséquences du Tilt
+
+Lorsqu'un Tilt est déclenché :
+
+- Désactive les batteurs.
+- Désactive les mécanismes actifs lorsque pertinent.
+- Interromps les missions en cours.
+- Annule les bonus de fin de bille concernés.
+- Empêche les nouvelles récompenses liées aux tirs.
+- Laisse les billes actives rejoindre naturellement la sortie.
+- Affiche clairement TILT.
+- Passe à la bille suivante lorsque la situation est résolue.
+
+Un Tilt ne doit pas nécessairement mettre fin à toute la partie.
+
+En multiball, résous correctement la présence de plusieurs billes actives.
+
+Ne permets aucune exploitation du système de Tilt.
+
+---
+
+# 12. CYCLE DE VIE D'UNE PARTIE
+
+Une partie commence normalement avec trois billes.
+
+Prévois des états explicites :
+
+- Attract Mode.
+- Nouvelle partie.
+- Bille prête.
+- Chargement du lance-bille.
+- Lancement.
+- Bille en jeu.
+- Mission active.
+- Multiball.
+- Bille capturée.
+- Bille perdue.
+- Ball Save.
+- Calcul des bonus.
+- Extra Ball.
+- Tilt.
+- Fin de partie.
+- Nouveau record.
+
+Les modes spéciaux peuvent coexister avec l'état principal de la partie.
+
+Une bille perdue pendant un multiball ne doit pas consommer une bille de réserve tant qu'une autre bille active reste en jeu.
+
+Le passage d'un état à un autre doit être fiable et testé.
+
+---
+
+# 13. RULE SHEET — LE CŒUR DU FLIPPER
+
+Chaque plateau doit posséder une véritable Rule Sheet, comparable aux règles détaillées d'un flipper commercial.
+
+La Rule Sheet doit être définie avant l'implémentation complète des missions.
+
+Elle doit expliquer :
+
+- Les objectifs.
+- Les tirs importants.
+- Les conditions d'activation.
+- Les récompenses.
+- Les missions.
+- Les modes.
+- Les interactions entre mécanismes.
+- Les conditions de réussite.
+- Les conditions d'échec.
+- Les multiplicateurs.
+- Les règles de multiball.
+- Les règles d'Extra Ball.
+- Les jackpots.
+- Le Wizard Mode.
+
+Construis une architecture de règles événementielle.
+
+Les événements peuvent notamment être :
+
+- BALL_LAUNCHED.
+- TARGET_HIT.
+- TARGET_BANK_COMPLETED.
+- BUMPER_HIT.
+- SPINNER_ROTATION.
+- RAMP_COMPLETED.
+- ORBIT_COMPLETED.
+- LANE_COMPLETED.
+- BALL_CAPTURED.
+- BALL_LOCKED.
+- BALL_RELEASED.
+- MISSION_STARTED.
+- MISSION_COMPLETED.
+- JACKPOT_COLLECTED.
+- MULTIBALL_STARTED.
+- MULTIBALL_ENDED.
+- EXTRA_BALL_AWARDED.
+- BALL_DRAINED.
+- TILT_TRIGGERED.
+
+Les mécanismes physiques émettent des événements.
+
+Le moteur de règles interprète ces événements.
+
+Le système de score attribue les récompenses correspondantes.
+
+Le rendu et le son réagissent aux événements sans contrôler directement les règles.
+
+Documente précisément les priorités lorsque plusieurs modes sont actifs simultanément.
+
+---
+
+# 14. MISSIONS ET OBJECTIFS
+
+Chaque flipper doit proposer une véritable progression thématique.
+
+Prévois comme cible de conception :
+
+- Entre cinq et huit missions principales.
+- Plusieurs objectifs secondaires.
+- Des missions chronométrées.
+- Des missions de précision.
+- Des séquences de tirs.
+- Des missions secrètes.
+- Des événements rares.
+- Des objectifs de maîtrise.
+
+Adapte ces quantités à la qualité et à la complexité du plateau.
+
+## Exemples de conditions
+
+- Toucher toutes les cibles d'une banque.
+- Compléter plusieurs rampes.
+- Allumer un mot.
+- Effectuer une séquence de tirs.
+- Capturer plusieurs billes.
+- Activer un mécanisme secret.
+- Maintenir une série de tirs réussis.
+- Atteindre une zone spéciale.
+- Réaliser une combinaison dans un temps limité.
+
+Chaque mission doit posséder :
+
+- Un nom thématique.
+- Une condition de qualification.
+- Une condition de démarrage.
+- Des objectifs identifiables.
+- Des inserts lumineux.
+- Une présentation sonore.
+- Une récompense.
+- Une condition de réussite.
+- Une condition d'échec.
+- Des règles de répétition.
+- Des interactions éventuelles avec les autres modes.
+
+Les missions doivent être compréhensibles sans consulter constamment un manuel.
+
+Le plateau doit guider naturellement le joueur vers ses objectifs.
+
+---
+
+# 15. SYSTÈMES DE RÉCOMPENSE
+
+## 15.1. Skill Shot
+
+Prévois un ou plusieurs tirs de précision au lancement.
+
+Le Skill Shot peut dépendre :
+
+- De la puissance du lance-bille.
+- D'un couloir sélectionné.
+- D'une cible spécifique.
+- D'une trajectoire.
+- D'un tir réalisé immédiatement après le lancement.
+
+Il doit récompenser la maîtrise.
+
+## 15.2. Ball Save
+
+Prévois une protection temporaire après certains lancements.
+
+Lorsqu'une bille est perdue pendant cette protection, elle peut être remise en jeu sans consommer une bille supplémentaire.
+
+Le Ball Save doit être clairement signalé.
+
+Il ne doit pas être permanent ni exploitable.
+
+## 15.3. Extra Ball
+
+Permets de gagner des billes supplémentaires grâce à :
+
+- Des missions.
+- Des banques de cibles.
+- Des objectifs de score.
+- Des événements rares.
+- Des combinaisons difficiles.
+- Des objectifs secrets.
+
+Limite les possibilités d'accumulation abusive.
+
+## 15.4. Jackpots
+
+Les jackpots doivent être qualifiés puis collectés.
+
+Ils peuvent être :
+
+- Progressifs.
+- Chronométrés.
+- Associés à un tir précis.
+- Associés à un multiball.
+- Associés à une mission.
+- Multipliés par une combinaison.
+
+Un jackpot ne doit pas être une simple récompense aléatoire.
+
+## 15.5. Super Jackpots
+
+Prévois des récompenses exceptionnelles nécessitant une combinaison de plusieurs objectifs.
+
+Leur activation doit produire un véritable événement audiovisuel.
+
+## 15.6. Bonus de fin de bille
+
+Calcule les bonus à partir de la performance réalisée pendant la bille :
+
+- Missions.
+- Cibles.
+- Combos.
+- Rampes.
+- Orbites.
+- Objectifs secondaires.
+- Éléments collectés.
+
+Applique les multiplicateurs appropriés.
+
+Le bonus doit être animé, lisible et rapidement calculé.
+
+Le joueur doit pouvoir accélérer son affichage.
+
+## 15.7. Kickbacks et protections
+
+Permets de qualifier des mécanismes capables de sauver une bille engagée dans certains couloirs extérieurs.
+
+Ces protections doivent être limitées, visibles et liées à la progression.
+
+## 15.8. Récompenses mystères
+
+Possibilité d'intégrer des Mystery Awards.
+
+Le hasard doit rester encadré.
+
+Les récompenses ne doivent pas rendre la maîtrise secondaire.
+
+---
+
+# 16. MULTIBALL
+
+Le multiball constitue un moment majeur de l'expérience.
+
+Prévois au minimum un véritable mode multiball et, lorsque le plateau le permet, plusieurs modes distincts.
+
+Exemples :
+
+- Multiball classique à trois billes.
+- Multiball rapide.
+- Multiball de mission.
+- Multiball thématique.
+- Multiball de boss.
+- Multiball de Wizard Mode.
+
+## Qualification
+
+Le joueur doit généralement réaliser des objectifs avant de pouvoir déclencher un multiball.
+
+Par exemple :
+
+- Verrouiller plusieurs billes.
+- Compléter une banque de cibles.
+- Ouvrir un mécanisme.
+- Réaliser une mission.
+- Activer plusieurs rampes.
+
+## Fonctionnement
+
+Pendant un multiball :
+
+- Toutes les billes doivent posséder une physique indépendante.
+- Les billes doivent pouvoir entrer en collision.
+- Les batteurs doivent interagir avec plusieurs billes.
+- Les mécanismes doivent gérer les captures simultanées.
+- Des jackpots spécifiques doivent être activés.
+- Les inserts doivent indiquer les tirs prioritaires.
+- La musique et l'éclairage doivent évoluer.
+
+Prévois une courte protection de démarrage lorsque cela améliore l'équité.
+
+Le multiball se termine normalement lorsqu'il ne reste qu'une seule bille active, sauf règle particulière explicitement documentée.
+
+Ne crée pas de billes fantômes, de duplications involontaires ou de pertes de réserve incorrectes.
+
+---
+
+# 17. WIZARD MODE — OBJECTIF ULTIME
+
+Chaque plateau doit posséder un Wizard Mode.
+
+Il représente l'aboutissement de la maîtrise du flipper.
+
+Son accès doit nécessiter l'accomplissement d'une partie significative des objectifs principaux.
+
+Il peut comprendre :
+
+- Une transformation visuelle du plateau.
+- Une musique exclusive.
+- Des missions inédites.
+- Des mécanismes réactivés.
+- Des objectifs combinés.
+- Un multiball exceptionnel.
+- Des jackpots majeurs.
+- Un événement final thématique.
+
+Le Wizard Mode doit être difficile à atteindre, mais réellement réalisable.
+
+Il ne doit pas être uniquement une cinématique.
+
+Il doit proposer un véritable défi de gameplay.
+
+Après sa réussite, la partie peut continuer avec de nouveaux cycles de progression et des récompenses adaptées.
+
+---
+
+# 18. SYSTÈME DE SCORE — HIGH SCORE GAME
+
+Le score constitue le cœur compétitif du flipper.
+
+Il doit être :
+
+- Compréhensible.
+- Méritocratique.
+- Progressif.
+- Spectaculaire.
+- Équilibré.
+- Résistant aux stratégies abusives.
+- Indépendant de la fréquence d'affichage.
+- Comparable entre les appareils.
+
+Prévois :
+
+- Scores de base.
+- Points par cible.
+- Points par bumper.
+- Points par rotation de spinner.
+- Points par rampe.
+- Points par orbite.
+- Bonus de précision.
+- Bonus de mission.
+- Combos.
+- Multiplicateurs temporaires.
+- Multiplicateurs de bonus.
+- Jackpots.
+- Super jackpots.
+- Bonus de fin de bille.
+- Récompenses de Wizard Mode.
+
+## Combos
+
+Les combos doivent récompenser les enchaînements maîtrisés.
+
+Par exemple :
+
+- Rampe gauche puis rampe droite.
+- Orbite puis rampe.
+- Cible puis scoop.
+- Plusieurs tirs consécutifs.
+- Séquence thématique.
+
+Les fenêtres temporelles doivent être équilibrées.
+
+## Prévention des abus
+
+Empêche notamment :
+
+- L'attribution répétée de points pour un contact permanent.
+- Les scores infinis liés à une bille bloquée.
+- L'exploitation d'un spinner immobilisé.
+- La duplication d'événements.
+- L'accumulation infinie de multiplicateurs.
+- Les jackpots déclenchés plusieurs fois par erreur.
+- Les scores générés pendant une pause.
+- Les récompenses injustifiées pendant un Tilt.
+
+Ne confonds pas protection contre les bugs de scoring et sécurité d'un classement distant.
+
+Un jeu entièrement client ne peut pas garantir à lui seul l'intégrité d'un classement mondial.
+
+## Records personnels
+
+Implémente :
+
+- Meilleur score.
+- Classement local persistant.
+- Historique des parties.
+- Meilleur combo.
+- Nombre de jackpots.
+- Nombre de super jackpots.
+- Missions terminées.
+- Wizard Modes atteints.
+- Durée de jeu.
+- Nombre d'Extra Balls.
+- Nombre de multiballs.
+- Statistiques de maîtrise.
+
+Prévois un partage simple du résultat.
+
+N'impose aucun compte utilisateur.
+
+---
+
+# 19. FLOW, DIFFICULTÉ ET ÉQUILIBRAGE
+
+Le flow désigne la capacité du plateau à permettre des trajectoires naturelles et des enchaînements satisfaisants.
+
+Un excellent plateau doit permettre :
+
+- Des tirs accessibles depuis les deux batteurs.
+- Des retours de bille intéressants.
+- Des enchaînements rapides.
+- Des phases de contrôle.
+- Des tirs de précision.
+- Des moments de tension.
+- Des moments spectaculaires.
+- Des possibilités de récupération.
+
+Évite :
+
+- Les trajectoires conduisant presque systématiquement à la perte de bille.
+- Les tirs impossibles.
+- Les zones mortes.
+- Les boucles infinies.
+- Les rampes inutilisables.
+- Les rebonds excessivement aléatoires.
+- Les missions dépendant uniquement de la chance.
+
+## Courbe de maîtrise
+
+Le débutant doit pouvoir marquer des points rapidement.
+
+Le joueur intermédiaire doit découvrir les missions et les combos.
+
+Le joueur expérimenté doit pouvoir contrôler la bille et viser les objectifs importants.
+
+L'expert doit pouvoir construire une stratégie complète de score.
+
+Ne modifie pas secrètement la physique selon le niveau du joueur.
+
+## Validation mathématique
+
+Lorsque les mécaniques le permettent :
+
+- Simule plusieurs milliers de trajectoires.
+- Analyse les angles de tir.
+- Mesure la fréquence des pertes de bille.
+- Mesure la durée des parties.
+- Analyse l'accessibilité des missions.
+- Compare plusieurs stratégies.
+- Détecte les stratégies dominantes.
+- Mesure les distributions de score.
+- Vérifie l'accessibilité du Wizard Mode.
+
+Utilise des agents de jeu simulés lorsque cela est pertinent.
+
+Ne présente jamais une simulation automatique comme une preuve de plaisir humain.
+
+---
+
+# 20. DIRECTION ARTISTIQUE — QUALITÉ PREMIUM
+
+Je souhaite un flipper que l'on pourrait imaginer commercialisé dans une collection professionnelle de flippers numériques.
+
+Le résultat doit être suffisamment beau pour donner envie de jouer à partir d'une simple capture d'écran.
+
+Définis :
+
+- L'univers.
+- L'ambiance.
+- La palette chromatique.
+- Les matériaux.
+- Les textures.
+- Les typographies.
+- L'éclairage.
+- Les ombres.
+- Les reflets.
+- La profondeur.
+- L'iconographie.
+- Les personnages.
+- Les objets décoratifs.
+- Les animations.
+- Les effets spéciaux.
+
+## Éléments graphiques obligatoires
+
+Travaille notamment :
+
+- L'illustration complète du plateau.
+- Les batteurs.
+- Les caoutchoucs.
+- Les bumpers.
+- Les slingshots.
+- Les cibles.
+- Les rampes.
+- Les rails.
+- Les vis et fixations visibles.
+- Les inserts lumineux.
+- Les plastiques décoratifs.
+- Les décors miniatures.
+- Les mécanismes spéciaux.
+- Les bordures de la machine.
+- Le lance-bille.
+- La bille métallique.
+- Le backglass.
+- Le logo.
+- L'affichage DMD ou son équivalent thématique.
+
+## Création des assets
+
+Utilise les outils de génération d'images disponibles lorsque cela apporte une réelle valeur artistique.
+
+Crée des assets originaux, cohérents et optimisés.
+
+Sépare les éléments graphiques interactifs afin de pouvoir les animer indépendamment.
+
+Ne génère pas une unique illustration figée du plateau en espérant qu'elle corresponde automatiquement aux collisions.
+
+Le plan physique doit guider la création graphique.
+
+Les éléments visuels doivent correspondre précisément aux mécanismes réels.
+
+Ne laisse aucun asset temporaire dans la version finale.
+
+## Style graphique
+
+Tu peux utiliser :
+
+- Illustration détaillée.
+- Cartoon.
+- Pixel art haut de gamme.
+- Rendu photoréaliste.
+- 3D stylisée.
+- 2,5D.
+- Diorama.
+- Bande dessinée.
+- Esthétique rétro.
+- Autre direction adaptée au thème.
+
+Ne choisis pas automatiquement un univers néon ou futuriste.
+
+Je veux une identité visuelle mémorable.
+
+---
+
+# 21. ÉCLAIRAGE ET INSERTS LUMINEUX
+
+Les inserts lumineux constituent un véritable langage de communication avec le joueur.
+
+Ils doivent indiquer :
+
+- Les tirs disponibles.
+- Les missions actives.
+- Les objectifs à compléter.
+- Les jackpots.
+- Les locks.
+- Les multiplicateurs.
+- Le Ball Save.
+- Les Extra Balls.
+- Les protections.
+- Le Wizard Mode.
+
+Prévois plusieurs états :
+
+- Éteint.
+- Allumé.
+- Pulsation lente.
+- Clignotement rapide.
+- Objectif validé.
+- Récompense disponible.
+
+Développe un système de séquences lumineuses.
+
+Les séquences peuvent être déclenchées par :
+
+- Le lancement.
+- Une mission.
+- Un combo.
+- Un jackpot.
+- Un multiball.
+- Un nouveau record.
+- Un Wizard Mode.
+- Une fin de partie.
+
+Les éclairages doivent être spectaculaires sans masquer la bille.
+
+Ne repose pas uniquement sur les couleurs pour communiquer les objectifs.
+
+Prévois une réduction des flashs et des effets intenses.
+
+---
+
+# 22. ANIMATION ET DÉCORS VIVANTS
+
+Le plateau doit sembler vivant.
+
+Anime selon le thème :
+
+- Les personnages.
+- Les mécanismes.
+- Les véhicules.
+- Les créatures.
+- Les bâtiments.
+- Les portes.
+- Les engrenages.
+- Les objets suspendus.
+- Les éléments environnementaux.
+- Les décors miniatures.
+
+Possibilité d'intégrer :
+
+- Fumée.
+- Eau.
+- Feu.
+- Vent.
+- Pluie.
+- Neige.
+- Éclairs.
+- Particules.
+- Reflets.
+- Ombres dynamiques.
+- Changements d'ambiance.
+
+Les décors peuvent évoluer selon les missions.
+
+Une réussite importante peut transformer temporairement l'apparence du plateau.
+
+Les animations ne doivent jamais :
+
+- Masquer les trajectoires.
+- Rendre la bille difficile à suivre.
+- Modifier arbitrairement la physique.
+- Interrompre inutilement les commandes.
+
+---
+
+# 23. GAME FEEL — SATISFACTION SENSORIELLE
+
+Consacre une véritable phase de développement au ressenti du flipper.
+
+Travaille particulièrement :
+
+- Le claquement des batteurs.
+- Le poids de la bille.
+- La puissance des tirs.
+- Les impacts métalliques.
+- Les rebonds sur les caoutchoucs.
+- Les réactions des bumpers.
+- La chute des cibles.
+- Le passage sur les rampes.
+- La rotation des spinners.
+- Les captures.
+- Les éjections.
+- Les accélérations.
+- Les jackpots.
+- Les multiballs.
+
+Utilise intelligemment :
+
+- Particules localisées.
+- Flashs localisés.
+- Vibrations visuelles.
+- Ondes de choc.
+- Reflets dynamiques.
+- Traînées lumineuses discrètes.
+- Animations contextuelles.
+- Réactions du décor.
+
+Ne ralentis pas artificiellement la simulation physique pendant les interactions ordinaires.
+
+Ne modifie pas la précision des commandes pour produire un effet visuel.
+
+Le feedback doit être proportionnel à l'importance de l'événement.
+
+Un petit impact doit être satisfaisant.
+
+Un jackpot doit être spectaculaire.
+
+Un Wizard Mode doit être mémorable.
+
+---
+
+# 24. SOUND DESIGN ET MUSIQUE
+
+Développe une véritable identité sonore.
+
+Crée ou génère :
+
+- Claquement des batteurs.
+- Bruits des relais.
+- Sons des bumpers.
+- Sons des slingshots.
+- Impacts métalliques.
+- Impacts sur les caoutchoucs.
+- Roulement de la bille.
+- Passage sur les rails.
+- Passage sur les rampes.
+- Rotation des spinners.
+- Chute des cibles.
+- Capture des billes.
+- Éjection des billes.
+- Sons du lance-bille.
+- Avertissements de Tilt.
+- Signatures de jackpot.
+- Signatures de multiball.
+- Signatures de missions.
+- Signature de nouveau record.
+
+Le son de roulement peut varier selon la vitesse de la bille et le matériau traversé.
+
+## Musique
+
+Prévois une musique originale ou correctement licenciée, adaptée au thème.
+
+Possibilité d'intégrer :
+
+- Musique d'accueil.
+- Musique principale.
+- Musique de mission.
+- Musique de multiball.
+- Musique de boss.
+- Musique de Wizard Mode.
+- Musique de fin de partie.
+
+La musique peut évoluer dynamiquement selon les événements.
+
+## Voix et annonces
+
+Lorsque cela enrichit le thème, ajoute des annonces vocales :
+
+- Skill Shot.
+- Jackpot.
+- Super Jackpot.
+- Multiball.
+- Extra Ball.
+- Danger.
+- Tilt.
+- Mission Complete.
+- Wizard Mode.
+
+Les annonces doivent être cohérentes avec la langue sélectionnée.
+
+Prévois des alternatives textuelles.
+
+## Mixage
+
+Prévois :
+
+- Volume général.
+- Volume de la musique.
+- Volume des effets mécaniques.
+- Volume des voix.
+- Mode silencieux.
+- Sauvegarde des préférences.
+- Limitation des sons simultanés.
+- Suspension audio lorsque l'onglet est masqué.
+
+Le flipper doit rester parfaitement jouable sans son.
+
+---
+
+# 25. UX/UI — UNE VÉRITABLE MACHINE DE FLIPPER
+
+L'interface doit évoquer une expérience de jeu vidéo premium et non une application web classique.
+
+## Écran d'accueil — Attract Mode
+
+Prévois :
+
+- Logo original.
+- Présentation animée du plateau.
+- Décors vivants.
+- Séquences lumineuses.
+- Bouton Jouer.
+- Meilleur score.
+- Classement local.
+- Accès aux règles.
+- Paramètres.
+- Langue.
+- Son.
+- Plein écran.
+
+Une partie doit pouvoir commencer en une seule interaction.
+
+## Pendant la partie
+
+Le plateau doit occuper la majorité de l'écran.
+
+La zone de jeu doit rester visible sans défilement.
+
+Affiche :
+
+- Score actuel.
+- Meilleur score.
+- Numéro de bille.
+- Extra Balls disponibles.
+- Mission active.
+- Objectif immédiat.
+- Multiplicateur pertinent.
+- État du multiball.
+- Avertissements de Tilt.
+
+Utilise un DMD, un écran LCD thématique ou un autre système d'affichage adapté.
+
+L'affichage doit pouvoir présenter :
+
+- Animations.
+- Messages.
+- Missions.
+- Scores.
+- Récompenses.
+- Personnages.
+- Événements.
+
+Le DMD ne doit jamais masquer le plateau.
+
+## Écran de fin
+
+Présente :
+
+- Score final.
+- Record personnel.
+- Écart avec le record.
+- Missions terminées.
+- Jackpots collectés.
+- Meilleur combo.
+- Multiballs déclenchés.
+- Principales performances.
+- Succès.
+- Bouton Rejouer.
+
+La relance doit pouvoir s'effectuer en moins d'une seconde après la demande, une fois les ressources chargées.
+
+Les animations de résultats doivent pouvoir être interrompues.
+
+---
+
+# 26. CAMÉRA ET LISIBILITÉ
+
+Privilégie une vue plongeante permettant de voir l'intégralité du plateau.
+
+Le rendu peut être réalisé en 2D, 2,5D ou 3D selon les besoins.
+
+La caméra doit garantir :
+
+- Une excellente visibilité de la bille.
+- Une lecture précise des batteurs.
+- Une lecture claire des rampes.
+- Une perception correcte des hauteurs.
+- Une identification immédiate des objectifs.
+- Une stabilité visuelle.
+
+Évite les mouvements de caméra permanents.
+
+Ne fais pas suivre systématiquement la bille par la caméra si cela empêche d'anticiper les tirs.
+
+Les effets de secousse liés au Nudge doivent rester subtils.
+
+Prévois un affichage adapté :
+
+- Aux écrans larges.
+- Aux écrans verticaux.
+- Aux tablettes.
+- Aux smartphones.
+
+Les proportions physiques du plateau doivent rester identiques quelle que soit la résolution.
+
+---
+
+# 27. REJOUABILITÉ ET PROGRESSION
+
+Conçois un flipper intéressant après 10, 50, 100 ou plusieurs centaines de parties.
+
+La rejouabilité doit provenir principalement :
+
+- De la maîtrise physique.
+- De la précision des tirs.
+- De la découverte des règles.
+- Des stratégies de score.
+- Des missions.
+- Des combos.
+- Des jackpots.
+- Des multiballs.
+- Des secrets.
+- Du Wizard Mode.
+
+Prévois lorsque pertinent :
+
+- Succès.
+- Objectifs secrets.
+- Défis quotidiens.
+- Statistiques personnelles.
+- Variantes de règles.
+- Modes d'entraînement.
+- Modes de défi.
+- Éléments cosmétiques déblocables.
+
+Un mode d'entraînement avec billes illimitées peut permettre de découvrir les tirs et les missions.
+
+Les scores réalisés dans ce mode ne doivent pas intégrer le classement principal.
+
+Évite les améliorations permanentes de puissance qui compromettent la comparaison des performances.
+
+La progression principale doit être celle du joueur.
+
+---
+
+# 28. CONTRAINTES TECHNIQUES — GITHUB PAGES
+
+Le flipper doit fonctionner sur GitHub Pages à l'adresse :
+
+`https://UTILISATEUR.github.io/NOM-DU-DEPOT/`
+
+Il doit être entièrement statique.
+
+Technologies privilégiées :
+
+- HTML5.
+- CSS moderne.
+- JavaScript moderne.
+- TypeScript lorsque justifié.
+- Canvas 2D.
+- WebGL.
+- Web Audio API.
+- SVG.
+
+Tu peux utiliser un moteur ou une bibliothèque lorsque cela apporte un bénéfice démontrable :
+
+- PixiJS.
+- Phaser.
+- Three.js.
+- Planck.js.
+- Matter.js.
+- Autre moteur physique pertinent.
+
+Évalue la capacité réelle du moteur à gérer les batteurs rapides, les collisions continues, les rampes et les niveaux de hauteur.
+
+Ne sélectionne pas une bibliothèque uniquement par habitude.
+
+## Contraintes obligatoires
+
+- Aucun serveur applicatif obligatoire.
+- Aucune base de données distante obligatoire.
+- Aucun abonnement obligatoire.
+- Aucun compte obligatoire.
+- Aucun secret dans le code client.
+- Aucune API payante nécessaire au fonctionnement.
+- Toutes les ressources nécessaires intégrées au dépôt.
+- Chemins relatifs compatibles avec GitHub Pages.
+- Sauvegardes locales.
+- Gestion des sauvegardes corrompues.
+- Compatibilité avec les navigateurs modernes.
+- Déploiement reproductible.
+
+Configure GitHub Actions lorsque nécessaire.
+
+---
+
+# 29. ARCHITECTURE RÉUTILISABLE — PINBALL ENGINE
+
+Organise le projet autour d'un moteur de flipper réutilisable.
+
+Sépare strictement le moteur générique des particularités du plateau.
+
+Structure indicative :
+
+- `.agents/skills/`
+- `.github/workflows/`
+- `assets/`
+  - `images/`
+  - `textures/`
+  - `sprites/`
+  - `audio/`
+  - `fonts/`
+- `src/`
+  - `engine/`
+    - `physics/`
+    - `collisions/`
+    - `ball/`
+    - `mechanisms/`
+    - `input/`
+    - `events/`
+    - `simulation/`
+  - `pinball/`
+    - `rules/`
+    - `scoring/`
+    - `missions/`
+    - `multiball/`
+    - `tilt/`
+    - `progression/`
+  - `tables/`
+    - `table-config/`
+    - `geometry/`
+    - `rules/`
+    - `missions/`
+    - `lighting/`
+  - `rendering/`
+  - `audio/`
+  - `effects/`
+  - `ui/`
+  - `storage/`
+  - `localization/`
+- `tests/`
+- `docs/`
+- `index.html`
+- `AGENTS.md`
+- `README.md`
+- `CHANGELOG.md`
+
+## Configuration des plateaux
+
+Centralise autant que possible :
+
+- Dimensions.
+- Géométrie.
+- Position des mécanismes.
+- Propriétés physiques.
+- Angles.
+- Forces.
+- Valeurs de score.
+- Règles.
+- Missions.
+- Éclairages.
+- Assets.
+- Sons.
+- Multiplicateurs.
+- Paramètres de Tilt.
+- Paramètres de multiball.
+
+L'objectif est de pouvoir créer de nouveaux flippers en réutilisant les composants génériques.
+
+Ne crée cependant pas une architecture inutilement complexe au détriment de la qualité du premier jeu.
+
+Chaque plateau doit pouvoir posséder des mécanismes et des règles spécifiques.
+
+---
+
+# 30. PERFORMANCE
+
+Objectifs :
+
+- 60 FPS fluides sur les appareils modernes lorsque possible.
+- Simulation physique stable.
+- Réponse immédiate aux commandes.
+- Absence de blocages perceptibles.
+- Absence de fuite mémoire.
+- Temps de chargement réduit.
+- Consommation raisonnable de la batterie.
+- Multiball fluide.
+
+Utilise lorsque pertinent :
+
+- requestAnimationFrame.
+- Pas de temps fixe.
+- Interpolation.
+- Mise en cache.
+- Object pooling.
+- Broad phase collision.
+- Partitionnement spatial.
+- Compression des textures.
+- Atlas de sprites.
+- Limitation du devicePixelRatio.
+- Réduction adaptative des effets.
+
+La réduction de qualité graphique ne doit pas modifier la physique ni les règles.
+
+Vérifie les comportements à 30, 60, 90 et 120 Hz.
+
+Mesure les performances avant de prétendre les avoir optimisées.
+
+---
+
+# 31. COMPATIBILITÉ ET ACCESSIBILITÉ
+
+Le flipper doit être excellent sur ordinateur et smartphone.
+
+Prévois :
+
+- Clavier.
+- Commandes tactiles multitouch.
+- Manette lorsque pertinente.
+- Plein écran.
+- Pause.
+- Reprise.
+- Gestion de la perte de focus.
+- Gestion des interruptions.
+- Gestion des changements d'orientation.
+- Contrastes suffisants.
+- Textes lisibles.
+- Indications indépendantes des couleurs.
+- Réduction des animations.
+- Réduction des flashs.
+- Désactivation des secousses visuelles.
+- Paramètres audio.
+
+Lorsqu'un onglet est masqué, mets la partie en pause de manière fiable.
+
+Réinitialise correctement les états des commandes lors d'une perte de focus.
+
+---
+
+# 32. INTERNATIONALISATION
+
+Le jeu doit être intégralement disponible en français et en anglais.
+
+Prévois :
+
+- Détection de la langue du navigateur.
+- Sélection manuelle.
+- Sauvegarde de la préférence.
+- Fichiers de traduction centralisés.
+- Traduction des menus.
+- Traduction des missions.
+- Traduction des règles.
+- Traduction des annonces.
+- Traduction des résultats.
+- Traduction des succès.
+- Traduction des paramètres.
+
+Vérifie chaque écran dans les deux langues.
+
+Aucun texte temporaire ne doit subsister.
+
+---
+
+# 33. TESTS ET ASSURANCE QUALITÉ
+
+Tu dois réellement exécuter le flipper dans un navigateur lorsque les outils disponibles le permettent.
+
+Utilise Playwright ou les outils de navigation disponibles.
+
+Crée une suite de tests automatisés adaptée.
+
+## Tests physiques
+
+- Collision avec chaque type de mécanisme.
+- Collision à grande vitesse.
+- Collision avec les batteurs mobiles.
+- Puissance des batteurs.
+- Angles de tir.
+- Friction.
+- Restitution.
+- Gravité.
+- Passage sur les rampes.
+- Croisement des niveaux.
+- Retour de rampe insuffisamment puissante.
+- Passage dans les tunnels.
+- Collisions entre plusieurs billes.
+- Captures.
+- Éjections.
+- Absence de traversée des obstacles.
+- Absence de bille bloquée indéfiniment.
+
+## Tests des commandes
+
+- Batteur gauche.
+- Batteur droit.
+- Activation simultanée.
+- Maintien des batteurs.
+- Lance-bille.
+- Puissance de lancement.
+- Nudge.
+- Tilt.
+- Multitouch.
+- Pause.
+- Reprise.
+- Perte du focus.
+
+## Tests des règles
+
+- Skill Shot.
+- Ball Save.
+- Cibles.
+- Banques de cibles.
+- Rampes.
+- Orbites.
+- Combos.
+- Multiplicateurs.
+- Missions.
+- Jackpots.
+- Super jackpots.
+- Extra Ball.
+- Ball Lock.
+- Multiball.
+- Wizard Mode.
+- Bonus de fin de bille.
+- Tilt.
+- Fin de partie.
+- Records.
+
+## Tests de robustesse
+
+- Plusieurs parties successives.
+- Plusieurs multiballs successifs.
+- Plusieurs billes capturées simultanément.
+- Tilt pendant un multiball.
+- Perte de bille pendant une mission.
+- Extra Ball pendant un multiball.
+- Changement d'onglet.
+- Redimensionnement.
+- Rotation de l'écran.
+- Sauvegarde corrompue.
+- Stockage indisponible.
+- Absence de duplication des événements.
+- Absence de fuite mémoire.
+- Absence d'erreur JavaScript.
+
+## Résolutions minimales
+
+- 1920 × 1080.
+- 1366 × 768.
+- 1280 × 720.
+- 1024 × 768.
+- 820 × 1180.
+- 430 × 932.
+- 390 × 844.
+- 375 × 667.
+- 360 × 800.
+- 844 × 390.
+
+## Outils de diagnostic
+
+Crée un mode de développement permettant d'afficher :
+
+- Les formes de collision.
+- Les vecteurs de vitesse.
+- Les zones de détection.
+- Les points de contact.
+- Les niveaux de hauteur.
+- Les trajectoires.
+- Les événements.
+- Les états des missions.
+- Les billes actives.
+- Les performances.
+
+Prévois des outils permettant de placer une bille, de reproduire un tir et de déclencher un mode pour le tester.
+
+Ces outils ne doivent pas permettre d'enregistrer des scores de test dans le classement normal.
+
+## Tests visuels obligatoires
+
+Réalise et examine des captures réelles :
+
+- Accueil.
+- Plateau complet.
+- Début de partie.
+- Mission active.
+- Jackpot.
+- Super jackpot.
+- Multiball.
+- Tilt.
+- Wizard Mode.
+- Fin de partie.
+- Nouveau record.
+- Versions desktop et mobile.
+
+Recherche les défauts de lisibilité, de composition, de profondeur, de cohérence et de superposition.
+
+Corrige les problèmes rencontrés.
+
+Un test automatisé réussi ne suffit pas à valider la qualité visuelle.
+
+---
+
+# 34. MÉTHODE DE DÉVELOPPEMENT
+
+Travaille par lots cohérents.
+
+## LOT 1 — Préparation
+
+- Inspection du dépôt.
+- Inspection et création des skills.
+- Documentation AGENTS.md.
+- Recherche des références.
+- Étude des concepts.
+- Sélection du plateau.
+
+## LOT 2 — Architecture du plateau
+
+- Plan.
+- Géométrie.
+- Trajectoires.
+- Zones de circulation.
+- Positionnement des mécanismes.
+- Prototype sans graphismes définitifs.
+
+## LOT 3 — Moteur physique
+
+- Bille.
+- Gravité.
+- Collisions.
+- Batteurs.
+- Lance-bille.
+- Nudge.
+- Tilt.
+- Gestion des pertes de bille.
+
+Valide la qualité fondamentale du flipper avant de poursuivre.
+
+## LOT 4 — Mécanismes
+
+- Bumpers.
+- Slingshots.
+- Cibles.
+- Rampes.
+- Orbites.
+- Scoops.
+- Locks.
+- Mécanismes spéciaux.
+- Niveaux de hauteur.
+
+## LOT 5 — Rule Sheet
+
+- Événements.
+- Missions.
+- Scoring.
+- Combos.
+- Jackpots.
+- Extra Balls.
+- Multiball.
+- Wizard Mode.
+
+## LOT 6 — Direction artistique
+
+- Illustration du plateau.
+- Création des assets.
+- Décors.
+- Matériaux.
+- Backglass.
+- DMD.
+- Interface.
+- Éclairage.
+
+## LOT 7 — Game feel
+
+- Impacts.
+- Animations.
+- Particules.
+- Reflets.
+- Réactions du décor.
+- Séquences lumineuses.
+- Satisfaction sensorielle.
+
+## LOT 8 — Audio
+
+- Effets mécaniques.
+- Musique.
+- Voix.
+- Ambiances.
+- Mixage.
+- Synchronisation.
+
+## LOT 9 — Équilibrage
+
+- Analyse des trajectoires.
+- Tests de flow.
+- Équilibrage des missions.
+- Équilibrage des scores.
+- Analyse des pertes de bille.
+- Correction des stratégies abusives.
+
+## LOT 10 — Rejouabilité
+
+- Records.
+- Statistiques.
+- Succès.
+- Secrets.
+- Défis.
+- Partage.
+
+## LOT 11 — Optimisation et QA
+
+- Responsive.
+- Accessibilité.
+- Performances.
+- Tests physiques.
+- Tests automatisés.
+- Tests visuels.
+- Corrections.
+
+## LOT 12 — Finition et publication
+
+- Audit critique.
+- Documentation.
+- Captures.
+- Configuration GitHub Pages.
+- Publication.
+- Vérification publique.
+
+Pour chaque lot :
+
+1. Présente brièvement les objectifs.
+2. Implémente réellement les modifications.
+3. Exécute les tests pertinents.
+4. Corrige les défauts.
+5. Vérifie le résultat.
+6. Mets à jour la documentation.
+7. Passe automatiquement au lot suivant.
+
+Ne me demande pas une validation entre chaque lot.
+
+Ne t'arrête pas après un plan, une illustration ou un prototype.
+
+---
+
+# 35. BOUCLE D'AUTOCRITIQUE OBLIGATOIRE
+
+Organise au minimum quatre passes critiques distinctes.
+
+## Passe 1 — Expert en flipper et physique
+
+Évalue :
+
+- Le poids de la bille.
+- Les trajectoires.
+- Les batteurs.
+- Les rebonds.
+- Le flow.
+- Les possibilités de contrôle.
+- Les pertes de bille.
+- La crédibilité des mécanismes.
+
+Identifie les cinq défauts principaux et corrige-les.
+
+## Passe 2 — Directeur créatif et Rules Designer
+
+Évalue :
+
+- Le plaisir immédiat.
+- La profondeur.
+- Les missions.
+- Les jackpots.
+- Les multiballs.
+- Le Wizard Mode.
+- L'équilibrage.
+- La rejouabilité.
+
+Identifie les cinq améliorations les plus importantes et réalise-les.
+
+## Passe 3 — Directeur artistique
+
+Examine les captures réelles.
+
+Évalue :
+
+- La première impression.
+- La qualité des illustrations.
+- La richesse des décors.
+- Les matériaux.
+- Les éclairages.
+- La profondeur.
+- La lisibilité.
+- La cohérence du thème.
+- La qualité premium.
+
+Corrige les cinq défauts visuels les plus importants.
+
+## Passe 4 — Directeur technique et QA
+
+Évalue :
+
+- L'architecture.
+- La stabilité.
+- Les performances.
+- La précision des collisions.
+- La compatibilité mobile.
+- La robustesse des sauvegardes.
+- La gestion du multiball.
+- La prévention des abus.
+- Les régressions.
+
+Corrige les problèmes critiques et relance les tests.
+
+Utilise des sous-agents indépendants lorsque cela est possible.
+
+Ne fabrique pas de retours de joueurs fictifs.
+
+Distingue les observations vérifiées des hypothèses de conception.
+
+---
+
+# 36. GITHUB ET PUBLICATION
+
+Tu es autorisé à :
+
+- Créer les fichiers nécessaires dans le dépôt indiqué.
+- Créer des branches.
+- Effectuer des commits cohérents.
+- Pousser les branches.
+- Créer des Pull Requests.
+- Examiner les modifications.
+- Corriger les problèmes de CI.
+- Fusionner les Pull Requests validées.
+- Configurer GitHub Actions.
+- Activer GitHub Pages.
+- Déployer le flipper.
+
+Respecte les protections de branches existantes.
+
+Ne supprime pas les travaux existants sans nécessité.
+
+Ne modifie aucun autre dépôt.
+
+N'expose aucun secret.
+
+Après publication :
+
+- Vérifie le statut du déploiement.
+- Ouvre l'URL publique réelle.
+- Vérifie le chargement des assets.
+- Vérifie la console JavaScript.
+- Lance une partie.
+- Vérifie les commandes.
+- Vérifie les collisions.
+- Vérifie le scoring.
+- Vérifie les sauvegardes.
+- Vérifie la relance.
+- Vérifie le rendu mobile.
+
+Ne considère pas le jeu comme publié simplement parce que le code a été poussé sur GitHub.
+
+---
+
+# 37. DOCUMENTATION
+
+Produis un README.md professionnel comprenant :
+
+- Présentation du flipper.
+- Logo.
+- Lien direct pour jouer.
+- Captures réelles.
+- Commandes.
+- Présentation du plateau.
+- Mécanismes.
+- Règles principales.
+- Missions.
+- Système de score.
+- Conseils de maîtrise.
+- Succès.
+- Technologies.
+- Installation locale.
+- Exécution des tests.
+- Architecture.
+- Déploiement.
+- Crédits.
+- Licences.
+
+Produis également :
+
+- `AGENTS.md`
+- `CHANGELOG.md`
+- `docs/TABLE_DESIGN.md`
+- `docs/RULE_SHEET.md`
+- `docs/PHYSICS.md`
+- `docs/MECHANISMS.md`
+- `docs/SCORING.md`
+- `docs/ART_DIRECTION.md`
+- `docs/PLAYTEST_REPORT.md`
+- `docs/TEST_REPORT.md`
+
+La Rule Sheet doit être suffisamment complète pour permettre de comprendre toutes les règles du plateau.
+
+Documente les paramètres permettant de réutiliser le moteur pour créer de nouveaux flippers.
+
+---
+
+# 38. DÉFINITION DU TRAVAIL TERMINÉ
+
+La mission sera terminée lorsque :
+
+- Le flipper sera réellement jouable.
+- La physique sera crédible.
+- Les batteurs seront réactifs.
+- Les trajectoires seront cohérentes.
+- Le plateau possédera un véritable flow.
+- Les mécanismes seront fonctionnels.
+- Les missions seront complètes.
+- Les jackpots fonctionneront.
+- Les Extra Balls fonctionneront.
+- Le multiball fonctionnera.
+- Le Wizard Mode sera accessible.
+- Le Nudge et le Tilt fonctionneront.
+- Le scoring dépendra de la maîtrise.
+- Les graphismes seront définitifs.
+- Les décors seront riches et cohérents.
+- Les animations seront fluides.
+- Les éclairages seront fonctionnels.
+- Les sons seront intégrés.
+- Les records fonctionneront.
+- Les sauvegardes seront fiables.
+- La relance sera immédiate.
+- Les versions française et anglaise seront complètes.
+- Les versions mobile et desktop auront été vérifiées.
+- Les tests auront été exécutés.
+- Les problèmes critiques auront été corrigés.
+- Les Pull Requests nécessaires auront été fusionnées.
+- GitHub Pages aura été configuré.
+- Le déploiement public aura été vérifié.
+
+Si une contrainte technique, un outil indisponible ou une autorisation manquante empêche une étape, termine tout ce qui reste réalisable et indique précisément le blocage.
+
+Ne prétends jamais qu'une fonctionnalité a été testée si elle ne l'a pas été.
+
+---
+
+# 39. LIVRABLE FINAL
+
+À la fin de la mission, présente-moi :
+
+1. Le nom définitif du flipper.
+2. Le lien direct pour jouer.
+3. Le lien du dépôt GitHub.
+4. Les captures réelles.
+5. Le concept retenu.
+6. Le plan du plateau.
+7. Les mécanismes implémentés.
+8. Les commandes.
+9. Les missions.
+10. Les modes multiball.
+11. Les jackpots.
+12. Le Wizard Mode.
+13. Le fonctionnement du score.
+14. La Rule Sheet.
+15. Les Agent Skills créées et utilisées.
+16. Les résultats des tests.
+17. Les mesures de performance.
+18. Les résultats des simulations disponibles.
+19. Les Pull Requests fusionnées.
+20. Les limitations restantes.
+21. Les possibilités de réutilisation du moteur.
+22. Les trois évolutions futures les plus prometteuses.
+
+---
+
+# 40. CONSIGNE FINALE — SOIS AMBITIEUX
+
+Je ne cherche pas une démonstration technique.
+
+Je ne cherche pas une bille rebondissant entre quelques formes géométriques.
+
+Je ne cherche pas un simple habillage graphique appliqué à un moteur générique.
+
+Je veux un véritable flipper.
+
+Je veux une machine virtuelle que l'on pourrait imaginer découvrir dans une salle d'arcade, acheter dans une collection de flippers numériques et partager avec ses amis pour comparer les meilleurs scores.
+
+Je veux ressentir :
+
+- Le plaisir d'un tir parfaitement exécuté.
+- La tension d'une bille difficile à récupérer.
+- La satisfaction d'une rampe réussie.
+- L'excitation d'un jackpot.
+- Le chaos maîtrisé d'un multiball.
+- La fierté de terminer une mission difficile.
+- L'envie de découvrir les secrets du plateau.
+- L'ambition d'atteindre le Wizard Mode.
+- Le plaisir de battre mon record.
+
+Je préfère un plateau parfaitement conçu à un plateau immense mais mal équilibré.
+
+Je préfère des mécanismes extraordinaires à une accumulation de mécanismes médiocres.
+
+Je préfère une physique irréprochable à des effets graphiques qui masquent une mauvaise jouabilité.
+
+Je veux cependant que la qualité graphique, la richesse des décors et la mise en scène soient au niveau de la qualité mécanique.
+
+À chaque étape, pose-toi ces questions :
+
+- Est-ce un véritable flipper ?
+- La bille possède-t-elle un comportement crédible ?
+- Les batteurs permettent-ils réellement de viser ?
+- Le plateau possède-t-il un excellent flow ?
+- Les mécanismes sont-ils satisfaisants ?
+- Les règles donnent-elles envie d'être découvertes ?
+- Les missions sont-elles intéressantes ?
+- Les jackpots sont-ils spectaculaires ?
+- Le thème influence-t-il réellement le gameplay ?
+- Le joueur peut-il devenir meilleur ?
+- Une capture d'écran donne-t-elle envie de jouer ?
+- Ai-je spontanément envie de relancer une partie ?
+- Serais-je fier de publier ce flipper ?
+
+Si la réponse est négative, cherche comment améliorer le résultat.
+
+Tu as carte blanche pour les choix créatifs et techniques dans le respect du thème, des contraintes et du périmètre du projet.
+
+Surprends-moi par la qualité du résultat.
+
+Commence maintenant par examiner le dépôt et les Agent Skills disponibles, puis mène le projet jusqu'à sa publication effective.
