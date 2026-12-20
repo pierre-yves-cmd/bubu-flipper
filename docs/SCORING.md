@@ -1,0 +1,1 @@
+Fraise 500, étoile 800, cœur 1 200. Enchaîner en moins de 1,6 seconde pour monter à ×5. Bonus de 3 000 puis 6 000 pour les deux banques et de 25 000 pour le jackpot. Lancement entre 62 et 78 % pour 5 000.

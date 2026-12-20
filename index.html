@@ -1,0 +1,256 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berry Picnic • Pinball</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;height:100dvh;display:flex;justify-content:center;align-items:center;gap:5vw;background:linear-gradient(90deg,#ff838419 50%,transparent 50%),linear-gradient(#ff838419 50%,transparent 50%),#fff6df;background-size:48px 48px;color:#522e40;font:bold 16px system-ui}
+main{width:274px;text-align:center}
+h1{font:italic 1000 76px/.79 Georgia;color:#eb4660;letter-spacing:-5px;-webkit-text-stroke:9px #fffbee;paint-order:stroke;filter:drop-shadow(0 5px #833948);transform:rotate(-7deg);margin:0 0 29px}
+small{letter-spacing:5px;color:#226c5b}
+section{margin:22px 0;background:#502d40;color:#fff4d6;border-radius:22px;padding:17px;box-shadow:0 5px #321f2a}
+strong{display:block;color:#ffdd7c;font:bold 40px monospace}
+p{line-height:1.55}
+button{color:inherit;background:#fffbea;border:2px solid #562e40;border-radius:15px;box-shadow:0 4px #562e40;font:bold 16px system-ui;min-width:45px;padding:9px;cursor:pointer}
+button:active,.on{transform:translateY(3px);box-shadow:none;background:#ffdd7c}
+article{width:min(96vw,53dvh,52vw);text-align:center}
+canvas{display:block;width:100%;border-radius:24px;box-shadow:0 6px #622e40,0 11px 22px #72333840}
+footer,nav{display:flex;gap:7px;justify-content:center;margin-top:14px}
+footer button{flex:1;background:#79dac0}
+#D{flex:1.6;background:#ff7484}
+dialog{background:#fffae9;border:4px solid;border-radius:22px;max-width:min(90vw,360px);text-align:center;color:inherit}
+dialog::backdrop{background:#32162399}
+@media(max-aspect-ratio:1/1),(max-height:550px){
+body{flex-direction:column;gap:8px}main{width:min(96vw,52dvh);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+h1,small,#tips{display:none}section{margin:0;padding:5px 9px;border-radius:12px;font-size:10px}strong{font-size:20px}nav{margin:0;gap:4px}nav button{min-width:32px;padding:6px;font-size:14px}#goal{margin:5px auto 0;width:100%;font-size:13px}article{width:min(96vw,calc((100dvh - 155px)*.59))}footer button{padding:9px 3px;font-size:13px}}
+@media(max-height:550px) and (orientation:landscape){body{flex-direction:row}article{width:49dvh}main{width:40vw}nav{flex-wrap:wrap}footer{width:43vw;position:absolute;left:2vw;bottom:15px}}
+</style>
+<main><h1>Berry<br>Picnic</h1><small>★ PINBALL ★</small>
+<section>SCORE<strong id="points">00000000</strong><span id="best"></span></section>
+<nav><button id="lang">EN</button><button id="sound" aria-label="Audio">♫</button><button id="help">?</button><button id="pause" aria-label="Pause">Ⅱ</button></nav>
+<p id="goal"></p><p id="tips"></p></main>
+<article><canvas id="board" width="840" height="1400"></canvas>
+<footer><button id="L">◀︎</button><button id="D"></button><button id="N">Nudge</button><button id="R">▶︎</button></footer></article>
+<dialog id="modal"><h2 id="heading"></h2><p id="info"></p><button id="resume">▶︎</button></dialog>
+<script>
+const c=board.getContext('2d'),ink='#542d41',cream='#fff9df',red='#ff526b',mint='#55c9aa',gold='#ffd361',keys={},dt=1/240
+c.scale(2,2);c.lineCap=c.lineJoin='round';c.textAlign='center'
+let en=false,audio,mute=false,balls,score,life,stage,hits,lit,charge,time,heat,tilt,save,combo,lastHit,notice,until,over,high=0,fx=[]
+try{high=+localStorage.picnic||0}catch{}
+const t=(a,b)=>en?b:a
+function beep(f){
+ if(!audio||mute)return
+ let o=audio.createOscillator(),g=audio.createGain()
+ o.frequency.value=f;g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.24)
+ o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.25)
+}
+function reset(){
+ balls=[];score=stage=hits=charge=time=heat=tilt=save=combo=until=0;life=1;lit=new Set();lastHit=-5;over=false;fx=[]
+}
+reset()
+function say(s){notice=s;until=time+1.4}
+function popup(end=false,rules=false){
+ over=end;for(let k in keys)keys[k]=false;charge=0
+ heading.textContent=end?t('Partie terminée','Game over'):rules?'Berry Picnic':'Pause'
+ info.textContent=end?'Score · '+score:t('Maintiens ↓ puis relâche. Vise la zone dorée pour 5 000 points. Utilise ← et → ou touche les côtés. Espace secoue la table. Trois secousses rapides déclenchent le tilt. Touche les trois fraises, active les deux étoiles puis vise le cœur en multibille.','Hold ↓ and release in the gold zone for 5,000 points. Use ← and → or tap either side. Space nudges the table. Three quick nudges cause tilt. Hit all three berries, light both stars, then aim for the heart in multiball.')
+ resume.textContent=end?t('Rejouer','Replay'):t('Continuer','Continue')
+ modal.showModal()
+}
+modal.oncancel=e=>{e.preventDefault();resume.click()}
+resume.onclick=()=>{modal.close();if(over)reset();resume.blur()}
+pause.onclick=()=>popup();help.onclick=()=>popup(false,true)
+lang.onclick=()=>{en=!en;lang.textContent=en?'FR':'EN';document.documentElement.lang=en?'en':'fr';until=0}
+sound.onclick=()=>{mute=!mute;sound.textContent=mute?'×':'♫'}
+onblur=()=>{if(!modal.open)popup()}
+function input(k,v){
+ if(modal.open||keys[k]===v)return
+ if(v&&window.AudioContext){audio??=new AudioContext();audio.resume()}
+ keys[k]=v
+ if(k==='D'&&!balls.length){
+ if(v)beep(220)
+ else{
+ balls.push({x:385,y:583,vx:0,vy:-1040-charge*390,lane:true})
+ save=time+6
+ if(charge>=.62&&charge<=.78){add(5000);say('SKILL SHOT +5000')}
+ charge=0;beep(450)
+ }}
+ if(k==='N'&&v&&balls.length&&!tilt){
+ heat+=1;beep(95)
+ if(heat>2.5){tilt=1;save=0;say('TILT')}
+ else{say(heat>1.5?'⚠ ⚠':'⚠');for(let b of balls)if(!b.lane){b.vx+=b.x<185?135:-135;b.vy-=115}}
+ }
+ if(v&&(k==='L'||k==='R'))beep(140)
+}
+const controls={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D',Space:'N'}
+onkeydown=onkeyup=e=>{
+ if(modal.open)return
+ if(e.code==='Escape'&&e.type==='keydown'&&!e.repeat){e.preventDefault();return popup()}
+ let k=controls[e.code];if(k){e.preventDefault();if(!e.repeat)input(k,e.type==='keydown')}
+}
+for(let el of [board,L,R,D,N]){
+ let ids={}
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);input(ids[e.pointerId]=el===board?(e.clientX<el.getBoundingClientRect().left+el.clientWidth/2?'L':'R'):el.id,true)}
+ el.onlostpointercapture=e=>{if(ids[e.pointerId])input(ids[e.pointerId],false);delete ids[e.pointerId]}
+}
+function add(n){score+=n;if(score>high){high=score;try{localStorage.picnic=high}catch{}}}
+const walls=[],pads=[[117,160],[253,160],[185,258],[45,330],[325,330],[185,76]],flips=[]
+function rail(...p){for(let i=2;i<p.length;i+=2)walls.push([...p.slice(i-2,i+2),6])}
+rail(18,501,18,119,29,79,56,46,99,23,310,23,355,42,383,77,402,122,402,654)
+rail(365,658,365,136,352,110)
+for(let s of [1,-1]){
+ let x=a=>185+s*(a-185)
+ rail(x(18),501,x(35),538,x(91),576)
+ rail(x(64),230,x(58),174,x(70),122,x(99),90)
+ walls.push([x(67),430,x(112),526,7,true],[x(67),430,x(67),501,6],[x(67),501,x(112),526,6])
+ flips.push({x:x(91),s,a:.42,k:s===1?'L':'R'})
+}
+function hit(b,i){
+ if(tilt)return
+ combo=time-lastHit<1.6?Math.min(5,combo+1):1;lastHit=time
+ let n=(i<3?500:i<5?800:1200)*combo
+ if(stage===0&&i<3||stage===1&&i>=3&&i<5)lit.add(i)
+ if(stage===0&&lit.size===3){stage++;lit.clear();say(t('Vise les étoiles','Aim for stars'));n+=3000}
+ else if(stage===1&&lit.size===2){stage++;lit.clear();say('MULTIBALL');balls.push({x:60,y:70,vx:300,vy:0});n+=6000}
+ else if(stage===2&&i===5){stage=0;say('JACKPOT +25000');n+=25000}
+ add(n);beep(360+i*90+combo*40);fx.push([b.x,b.y,n,time])
+}
+function collide(b,x,y,X,Y,r,kick=0,w=0){
+ let u=X-x,v=Y-y,h=Math.max(0,Math.min(1,((b.x-x)*u+(b.y-y)*v)/(u*u+v*v||1)))
+ let a=b.x-x-u*h,d=b.y-y-v*h,m=Math.hypot(a,d)||.001
+ if(m>=r+10)return
+ a/=m;d/=m;b.x+=a*(r+10-m);b.y+=d*(r+10-m)
+ let speed=(b.vx+w*v*h)*a+(b.vy-w*u*h)*d
+ if(speed>=0)return
+ let j=-speed*(w?1.46:1.68)+kick
+ b.vx+=a*j;b.vy+=d*j
+ return speed< -10
+}
+function step(){
+ time+=dt;heat=Math.max(0,heat-dt*.42)
+ if(keys.D&&!balls.length)charge=Math.min(1,charge+dt)
+ for(let f of flips){
+ let old=f.a;f.a=keys[f.k]&&!tilt?Math.max(-.6,old-14*dt):Math.min(.42,old+9*dt)
+ f.line=[f.x,576,f.x+f.s*79*Math.cos(f.a),576+79*Math.sin(f.a),10,0,f.s*(f.a-old)/dt]
+ }
+ for(let b of balls){
+ b.vy+=780*dt;b.x+=b.vx*dt;b.y+=b.vy*dt
+ if(b.lane&&(b.arc||b.y<137)){
+ // Quarter-circle shooter guide
+ b.arc=(b.arc||0)+Math.abs(b.vy)*dt/85
+ b.x=300+85*Math.cos(b.arc);b.y=137-85*Math.sin(b.arc)
+ if(b.arc>=Math.PI/2){b.lane=false;b.vx=b.vy*.86;b.vy=-98}
+ }
+ if(b.lane)continue
+ if(b.x>349&&b.y>123){b.x=349;b.vx=-Math.abs(b.vx)}
+ for(let l of walls)if(collide(b,...l.slice(0,5),l[5]?245:0)&&l[5]&&!tilt){add(150);beep(285)}
+ for(let f of flips)collide(b,...f.line)
+ pads.forEach(([x,y],i)=>{if(collide(b,x,y,x,y,i<3?30:19,240))hit(b,i)})
+ let drag=Math.min(.9997,1330/Math.hypot(b.vx,b.vy));b.vx*=drag;b.vy*=drag
+ }
+ if(balls.length===2){
+ let [a,b]=balls,x=a.x-b.x,y=a.y-b.y,m=Math.hypot(x,y)
+ if(m>0&&m<20){
+ x/=m;y/=m
+ let j=Math.max(0,.94*((b.vx-a.vx)*x+(b.vy-a.vy)*y))
+ for(let [ball,s] of [[a,1],[b,-1]]){
+ ball.x+=s*x*(20-m)/2;ball.y+=s*y*(20-m)/2
+ ball.vx+=s*x*j;ball.vy+=s*y*j
+ }
+ }}
+ if(balls.length){
+ balls=balls.filter(b=>b.y<710)
+ if(!balls.length){
+ if(time<save){balls.push({x:385,y:583,vx:0,vy:-1300,lane:true});say(t('Bille sauvée','Ball saved'));save=0}
+ else{tilt=heat=0;if(++life>3)popup(true)}
+ }}
+}
+function oval(x,y,r,h,color,w=0,rot=0){
+ c.beginPath();c.ellipse(x,y,r,h,rot,0,7);c.fillStyle=color;c.fill()
+ if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}
+}
+function line(x,y,X,Y,w,color){
+ c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.lineWidth=w;c.strokeStyle=color;c.stroke()
+}
+function label(s,x,y,size,color=ink){
+ c.fillStyle=color;c.font='900 '+size+'px system-ui';c.fillText(s,x,y)
+}
+function bar(x,y,X,Y,r,color){
+ line(x,y+4,X,Y+4,2*r+5,ink);line(x,y,X,Y,2*r+4,ink);line(x,y,X,Y,2*r,color);line(x,y-r*.45,X,Y-r*.45,r*.4,'#ffffffaa')
+}
+function face(x,y,fox){
+ c.save();c.translate(x,y);c.rotate(fox?.16:-.16)
+ let coat=fox?'#ffa354':cream
+ for(let s of [-1,1]){
+ oval(19*s,-21,10,fox?17:28,coat,3,s*.32)
+ oval(19*s,-23,5,fox?10:19,'#ff9b9b',0,s*.32)
+ }
+ oval(0,0,36,29,coat,3)
+ for(let s of [-1,1]){
+ if(fox)oval(14*s,12,17,11,cream,0,-s*.4)
+ oval(21*s,7,6,4,'#ff918d');oval(13*s,-1,3,4,ink)
+ }
+ oval(0,4,4,3,ink);line(-4,10,0,8,2,ink);line(4,10,0,8,2,ink)
+ c.restore()
+}
+function draw(){
+ c.fillStyle=ink;c.fillRect(0,0,420,700)
+ c.fillStyle='#ff91a0';c.beginPath();c.roundRect(5,5,410,690,22);c.fill()
+ let bg=c.createLinearGradient(0,20,0,640)
+ bg.addColorStop(0,'#83decd');bg.addColorStop(.52,'#fff2bc');bg.addColorStop(1,'#ffb8a4')
+ c.fillStyle=bg;c.beginPath();c.roundRect(18,23,384,653,[90,90,16,16]);c.fill()
+ for(let i=0;i<66;i++){
+ let x=30+i*97%320,y=45+i*137%575
+ if(i%5)oval(x,y,2,2,'#fff9dfaa')
+ else{for(let a=0;a<6;a++)oval(x+6*Math.cos(a*1.047),y+6*Math.sin(a*1.047),4,4,cream);oval(x,y,4,4,gold)}
+ }
+ for(let s of [-1,1]){
+ let x=185+s*104
+ line(x,252,x-s*28,301,39,'#ffffff80')
+ for(let j=0;j<3;j++)label('⌃',x-s*j*12,269+j*20,24,'#339982')
+ }
+ oval(185,418,89,29,'#ea866f')
+ oval(185,412,91,28,cream,3)
+ face(141,378,false);face(229,378,true)
+ label('Berry Picnic',185,425,22,'#cd3757')
+ for(let i=0;i<3;i++){oval(149+i*36,470,14,14,i<=stage?gold:cream,2);label(['♥','★','♛'][i],149+i*36,476,16,i<=stage?red:ink)}
+ label(combo>1&&time-lastHit<1.6?'× '+combo:'✦',185,523,27)
+ for(let [x,y,X,Y,r,k] of walls)bar(x,y,X,Y,r,k?red:mint)
+ for(let f of flips)if(f.line){bar(...f.line.slice(0,5),cream);line(...f.line.slice(0,4),8,red);oval(f.x,576,6,6,gold,2)}
+ pads.forEach(([x,y],i)=>{
+ let r=i<3?30:19,active=(i<3?0:i<5?1:2)===stage&&!lit.has(i)
+ if(active)oval(x,y,r+7+2*Math.sin(time*5),r+7+2*Math.sin(time*5),'#fffac9')
+ oval(x,y+5,r+1,r+1,ink);oval(x,y,r,r,lit.has(i)?mint:i<3?'#ff8b99':gold,3)
+ oval(x,y,r-5,r-5,cream)
+ if(i<3){
+ oval(x,y+2,14,16,red,2)
+ for(let j=-1;j<2;j++){oval(x+j*6,y-11,4,9,mint,1,j*.95);oval(x+j*7,y+1,1.4,2,cream)}
+ oval(x-4,y+9,1,2,cream);oval(x+4,y+9,1,2,cream)
+ }else label(i===5?'♥':'★',x,y+8,22,red)
+ if(lit.has(i))label('✓',x+19,y-14,21,ink)
+ })
+ line(385,151,385,549,23,ink);line(385,541,385,541-charge*380,11,mint)
+ line(385,305,385,245,12,gold)
+ for(let i=0;i<5;i++)label('⌃',385,206+i*71,16,cream)
+ for(let i=0;i<7;i++)line(376,602+charge*32+i*(8-charge*5),395,609+charge*32+i*(8-charge*5),4,ink)
+ bar(375,598+charge*32,395,598+charge*32,5,red)
+ for(let b of balls.length?balls:[{x:385,y:582+charge*32}]){
+ let x=b.x,y=b.y,g=c.createRadialGradient(x-4,y-5,1,x,y,10)
+ ;['white','#c4faff','#536188','#252337','#bdf9ff'].forEach((v,i)=>g.addColorStop(i/4,v))
+ oval(x,y+4,11,10,'#4e283969');oval(x,y,10,10,g,2)
+ }
+ fx=fx.filter(([x,y,n,start])=>{let age=time-start;label('+'+n,x,y-14-age*50,16);return age<.6})
+ line(43,653,330,653,49,ink)
+ label(tilt?'TILT':time<until?notice:!balls.length?(charge?Math.round(charge*100)+' %':t('Maintiens ↓ puis relâche','Hold ↓ then release')):time<save?t('Protection • ','Ball save • ')+Math.ceil(save-time):['BERRY TIME','STAR TIME','JACKPOT ♥'][stage],186,660,18,cream)
+ points.textContent=String(score).padStart(8,'0')
+ best.textContent=t('Record ','Best ')+high+'  ·  '+t('Bille ','Ball ')+Math.min(3,life)+'/3'
+ goal.textContent=['🍓 '+t('Fraises','Berries')+' '+lit.size+'/3','★ '+t('Étoiles','Stars')+' '+lit.size+'/2','♥ Jackpot · 25 000'][stage]
+ tips.innerHTML=t('← → Batteurs · ↓ Lancer<br>Espace · Secouer<br>Échap · Pause','← → Flippers · ↓ Launch<br>Space · Nudge<br>Esc · Pause')
+ D.textContent='↓ '+t('Lancer','Launch')
+ for(let el of [L,R,D,N])el.classList.toggle('on',!!keys[el.id])
+}
+let prev=0,acc=0
+function frame(now){
+ acc+=Math.min(.06,(now-prev)/1000);prev=now
+ while(acc>=dt){if(!modal.open)step();acc-=dt}
+ draw();requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script></html>

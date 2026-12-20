@@ -1,0 +1,1 @@
+Simulation à 240 Hz, gravité de 780 unités/s² et vitesse plafonnée à 1 330 unités/s en jeu libre. Les contacts utilisent le point le plus proche sur chaque segment et la vitesse locale du batteur. Le virage du lanceur est guidé.

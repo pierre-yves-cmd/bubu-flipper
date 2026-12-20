@@ -1,0 +1,1 @@
+Allumer les trois fraises distinctes puis les deux étoiles. Une deuxième bille entre en jeu. Toucher le cœur pour le jackpot et recommencer le cycle. La progression reste acquise entre les billes. Une perte dans les six premières secondes donne une relance automatique unique, sauf tilt.

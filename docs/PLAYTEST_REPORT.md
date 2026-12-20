@@ -1,0 +1,1 @@
+Chromium sous Linux. Pause corrigée avec preventDefault. Onze charges de 0 à 100 % sans action des batteurs ont abouti à une perte après 7 à 17 secondes, sauvegarde comprise. Contrôle du format 375 × 740, du renvoi par batteur et des règles par injection de contacts. Aucun essai sur appareil mobile physique.

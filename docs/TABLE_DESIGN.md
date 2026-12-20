@@ -1,0 +1,1 @@
+Le lanceur longe le bord droit. Les rails supérieurs ouvrent deux passages extérieurs. Les triangles renvoient les tirs vers le centre. Maintenir un batteur levé pour ralentir une bille qui descend par le couloir latéral.
